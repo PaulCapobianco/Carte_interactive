@@ -1,0 +1,331 @@
+/* site_carte_interactive_refacto/public/css/profile.css
+ *
+ * Styles de la page profil utilisateur (layout, cartes, formulaires).
+ */
+
+/* Thème local de la page profil
+ * - couleurs pour texte, fond, cartes, focus et messages de statut
+ * - variables réutilisables dans les cartes, boutons et alertes. */
+:root {
+  --fg:#111827;
+  --muted:#6b7280;
+  --bd:#e5e7eb;
+  --card:#ffffff;
+  --bg:#f8fafc;
+  --btn:#111827;
+  --btnfg:#fff;
+  --focus:#2563eb;
+  --ok:#ecfdf5;
+  --okbd:#a7f3d0;
+  --okfg:#065f46;
+  --err:#fee2e2;
+  --errbd:#fecaca;
+  --errfg:#b91c1c;
+  --inf:#eff6ff;
+  --infbd:#bfdbfe;
+  --inffg:#1e40af;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+/* Box-model unifié pour l’ensemble du document
+ * afin d’éviter les effets de bord sur les largeurs avec padding/border. */
+* {
+  box-sizing: border-box;
+}
+
+/* Base document
+ * - on neutralise les marges par défaut et on fixe la largeur. */
+html,
+body {
+  margin:0;
+  padding:0;
+  width:100%;
+}
+
+/* Layout principal de la page profil
+ * - typographie alignée avec le reste du site (Caviar Dreams)
+ * - fond légèrement grisé
+ * - flex column pour pouvoir "coller" le footer en bas. */
+body.page-profile {
+  font-family:  system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Conteneur principal du contenu profil
+ * - utilisé pour la page profil mais compatible avec un main global (#main)
+ * - largeur maximum partagée avec le reste des pages (1200px). */
+main.page,
+main#main {
+  flex:1 0 auto;
+  max-width:1200px;
+  margin:0 auto;
+  padding:24px 18px 32px;
+  padding-left:max(18px,var(--safe-l));
+  padding-right:max(18px,var(--safe-r));
+  width:100%;
+  overflow:visible;
+}
+
+/* Cartes de contenu (informations de profil, email, mot de passe, etc.) */
+.card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.card__title {
+  margin-top: 0;
+}
+
+/* Carte spécifique aux états "en attente" (ex : email à vérifier) */
+.card-pending {
+  background: #fffbeb;
+  border-color: #fbbf24;
+  margin-bottom: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card-pending__text {
+  margin-bottom: 8px;
+}
+
+.card-pending__text code {
+  font-family: inherit;
+  font-weight: 600;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card-pending__form {
+  margin: 0;
+}
+
+/* Petit espacement vertical réutilisable entre blocs */
+.spacer {
+  height: 16px;
+}
+
+/* Texte secondaire / moins important */
+.muted {
+  color: var(--muted);
+}
+
+/* Boutons d’action génériques (enregistrer, renvoyer l’email, etc.) */
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:10px;
+  background:var(--btn);
+  color:var(--btnfg);
+  text-decoration:none;
+  border:1px solid transparent;
+  cursor:pointer;
+  line-height:1.2;
+  white-space:nowrap;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:400;
+}
+
+.btn:hover{
+  filter:brightness(.96);
+}
+
+/* S’assure que les <button> héritent bien de la typographie courante. */
+button.btn{
+  font:inherit;
+}
+
+/* Messages de statut (erreur, succès, information)
+ * Utilisés pour remonter les retours du backend sur les actions de profil. */
+.alert {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  border: 1px solid transparent;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.alert-err {
+  background: var(--err);
+  border-color: var(--errbd);
+  color: var(--errfg);
+}
+
+.alert-ok {
+  background: var(--ok);
+  border-color: var(--okbd);
+  color: var(--okfg);
+}
+
+.alert-info {
+  background: var(--inf);
+  border-color: var(--infbd);
+  color: var(--inffg);
+}
+
+/* Champs de formulaire (inputs de profil : nom, email, etc.) */
+.ci-input {
+  width: 100%;
+  padding: 12px 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+}
+
+.ci-input:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+}
+
+.readonly-field{
+  border:1px solid var(--bd);
+  border-radius:10px;
+  background:#f3f4f6;
+  padding:10px 12px;
+  font-weight:600;
+}
+
+/* Grille de formulaire (profil, coordonnées, etc.)
+ * - une colonne par défaut
+ * - passe à deux colonnes sur desktop pour optimiser l’espace. */
+.form-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* Permet à certains éléments de prendre toute la largeur
+ * indépendamment du nombre de colonnes (ex : textarea). */
+.form-section .full {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 800px) {
+  .form-section {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Ajustements sur petits écrans
+ * - cartes légèrement plus compactes
+ * - boutons pleine largeur pour une meilleure touch-area
+ * - titres légèrement réduits. */
+@media (max-width: 520px) {
+  .card {
+    padding: 16px;
+  }
+  .btn {
+    padding: 12px;
+    width:100%;
+    justify-content:center;
+  }
+  h1,
+  h2 {
+    font-size: 20px;
+  }
+}
+
+/* ========================================================= */
+/*       AJOUTS POUR LE PROFIL : RESPONSIVE + MDP TOGGLE     */
+/* ========================================================= */
+
+/* Espace entre le hero et le bloc profil (si hero présent) */
+body.page-profile .hero{
+  margin-bottom:24px;
+}
+
+/* Card globale du profil : on lui donne un peu d’air */
+body.page-profile main.page > .card{
+  margin-top:8px;
+  margin-bottom:24px;
+}
+
+/* Layout des sections de profil (mobile-first) :
+ * - en colonne sur mobile
+ * - deux cartes côte à côte sur desktop */
+.profile-grid{
+  display:flex;
+  flex-direction:column;
+  gap:18px;          /* espace entre les deux cards internes */
+  margin-top:12px;
+}
+
+/* On s’assure que les cards internes ne débordent pas */
+.card-section{
+  width:100%;
+  box-sizing:border-box;
+}
+
+@media (min-width: 900px){
+  .profile-grid{
+    flex-direction:row;
+    align-items:flex-start;
+  }
+  .profile-grid > .card-section{
+    flex:1 1 0;
+  }
+}
+
+/* Champ mot de passe avec bouton "Afficher" à droite
+ * → même style que sur admin/users.php (btn-small) */
+.profile-password-field{
+  position:relative;
+  width:100%;
+}
+
+.profile-password-field .ci-input{
+  width:100%;
+  padding-right:88px; /* laisse la place au bouton */
+}
+
+/* Reprise du style .btn-small de users.css */
+.btn-small{
+  position:absolute;
+  top:6px;
+  right:8px;
+  padding:4px 8px;
+  font-size:0.75rem;
+  border-radius:6px;
+  border:1px solid #d1d5db;
+  background:#fff;
+  color:#111;
+  cursor:pointer;
+  line-height:1.2;
+}
+
+.btn-small:hover{
+  border-color:#2563eb;
+  color:#2563eb;
+}
+
+/* Sur très petits écrans, garder un bouton utilisable au doigt */
+@media (max-width:520px){
+  .btn-small{
+    font-size:0.8rem;
+    padding:4px 10px;
+  }
+}

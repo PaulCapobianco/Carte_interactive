@@ -1,0 +1,83 @@
+/* site_carte_interactive_refacto/public/css/PrivacyPolicy.css */
+
+/* Typographie principale alignée sur le reste du site */
+@import url('fonts.css');
+
+.privacy-card {
+  max-width: min(960px, 92vw);
+  margin: 0 auto 32px;
+  padding: 28px 32px;
+  border-radius: 16px;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, .08);
+  background: #fff;
+  color: #111827;
+  line-height: 1.6;
+}
+
+.privacy-card h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin-bottom: 12px;
+}
+
+.privacy-card h2 {
+  font-size: clamp(18px, 2.4vw, 22px);
+  margin: 24px 0 8px;
+}
+
+.privacy-card p,
+.privacy-card li {
+  margin: 6px 0;
+}
+
+.privacy-card table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.privacy-card .table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.privacy-card .table-responsive table {
+  min-width: 420px;
+}
+
+.privacy-card .table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.privacy-card th,
+.privacy-card td {
+  border: 1px solid #e5e7eb;
+  padding: 8px;
+  text-align: left;
+}
+
+.privacy-card a {
+  color: #ee283b;
+  text-decoration: none;
+}
+
+.privacy-card a:hover {
+  text-decoration: underline;
+}
+
+.privacy-card .muted {
+  color: #6b7280;
+}
+
+@media (max-width: 640px) {
+  .privacy-card {
+    padding: 20px;
+  }
+
+  .privacy-card table {
+    font-size: 14px;
+  }
+}

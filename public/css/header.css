@@ -1,0 +1,499 @@
+/* site_carte_interactive_refacto/public/css/header.css
+ *
+ * Styles de l’en-tête global (logo, navigation principale, menu utilisateur).
+ */
+
+/* Polices
+ * On importe la feuille de fontes pour pouvoir utiliser "Caviar Dreams"
+ * de façon cohérente avec le footer et certaines pages dédiées. */
+@import url('fonts.css');
+
+/* Safe-area et couleurs globales
+ * Les variables sont réutilisées dans le header PHP (inline style)
+ * et ici pour centraliser les couleurs de la barre de navigation. */
+:root {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+
+  --brand-black: #050816;
+  --brand-red: #e11d48;
+  --ink: #f9fafb;
+  --hover-bg: rgba(0, 0, 0, 0.09);
+  --ring: #e5e7eb;
+}
+
+/* Box-sizing uniforme sur l’ensemble du document
+ * Permet d'éviter les problèmes de largeur lorsque padding + bordures s’ajoutent. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Normalisation globale : gestion du scroll et de la largeur
+ * html/body sont gérés ici car le header est utilisé comme layout global
+ * (notamment pour forcer un scroll vertical constant et un viewport stable). */
+html {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #ffffff;
+  color: #111827;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* HEADER */
+
+/* On applique la police de marque sur tout le header (et descendants)
+ * sans impacter le reste de la page. */
+.ci-header,
+.ci-header * {
+  font-family: "Caviar Dreams", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Barre d’en-tête pleine largeur
+ * - z-index élevé pour rester au-dessus du contenu
+ * - gradient léger + bordure rouge pour marquer la marque. */
+.ci-header {
+  position: relative;
+  z-index: 1300;
+  color: var(--ink);
+  width: 100%;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .02) 0%, rgba(0, 0, 0, .06) 100%),
+    var(--brand-black);
+  border-bottom: 4px solid var(--brand-red);
+  overflow: visible;
+}
+
+/* Conteneur interne du header (logo, nav, user)
+ * Aligné sur 1200px pour rester cohérent avec le main. */
+.ci-header__inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-top: calc(10px + var(--safe-t));
+  padding-bottom: 10px;
+  padding-left: max(18px, var(--safe-l));
+  padding-right: max(18px, var(--safe-r));
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  overflow: visible;
+  background: transparent;
+}
+
+/* Zone logo / lien vers l’accueil
+ * Le logo reste cliquable et ne wrap pas avec la nav sur desktop. */
+.ci-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  flex: 0 0 auto;
+}
+
+.ci-header__logo-picture {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.ci-header__logo {
+  height: 126px;
+  max-width: 100%;
+  width: auto;
+  display: block;
+}
+
+/* Navigation principale
+ * - se place entre le logo et le bloc utilisateur
+ * - flex-wrap pour éviter que les items ne débordent sur petits écrans. */
+.ci-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.ci-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  transition: background .15s ease, transform .12s ease, color .15s ease;
+  white-space: nowrap;
+}
+.ci-nav__link:hover {
+  background: var(--hover-bg);
+}
+.ci-nav__link:active {
+  transform: translateY(1px);
+}
+
+/* Menus déroulants (Admin, utilisateur)
+ * Utilisent <details>/<summary> en HTML ; la classe .ci-dd
+ * fournit un menu accessible sans JS. */
+.ci-dd {
+  position: relative;
+}
+.ci-dd__toggle {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+  white-space: nowrap;
+}
+.ci-dd:hover > .ci-dd__toggle,
+.ci-dd[open] > .ci-dd__toggle {
+  background: var(--hover-bg);
+}
+
+/* Contenu du menu déroulant
+ * - positionné en absolu sous le toggle
+ * - scroll interne si beaucoup d’éléments. */
+.ci-dd__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  background: #fff;
+  color: #111;
+  border: 1px solid var(--ring);
+  border-radius: 12px;
+  min-width: 220px;
+  max-width: min(96vw, 360px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 3000;
+  overflow: auto;
+  max-height: 60vh;
+  transform-origin: top right;
+}
+.ci-dd[open] > .ci-dd__menu,
+.ci-dd:focus-within > .ci-dd__menu,
+.ci-dd[data-hover="1"] > .ci-dd__menu {
+  display: flex;
+}
+
+/* Entrée individuelle du menu déroulant */
+.ci-dd__item {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #111;
+  text-decoration: none;
+  font-weight: 700;
+}
+.ci-dd__item:hover {
+  background: #f3f4f6;
+}
+
+.ci-nav__dd .ci-dd__menu {
+  padding-left: 16px;
+  padding-right: 12px;
+  left: 0;
+  right: auto;
+}
+
+.ci-nav__dd .ci-dd__item {
+  text-align: left;
+}
+
+/* Zone utilisateur (avatar, nom, menu)
+ * - se place à droite grâce à margin-left:auto
+ * - contient soit le menu utilisateur, soit le bouton "Se connecter". */
+.ci-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.ci-user-group {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ci-mobile-hamburger {
+  display: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 10px;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  flex-direction: column;
+}
+
+.ci-mobile-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 999px;
+  background: #111;
+}
+
+.ci-mobile-hamburger span + span {
+  margin-top: 4px;
+}
+
+.ci-nav-area {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.ci-nav {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ci-nav__sub {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
+  padding: 6px;
+  z-index: 2000;
+}
+
+.ci-nav-area--annuaire-open .ci-nav__sub {
+  display: flex;
+}
+
+.ci-nav__sub .ci-dd__item {
+  padding: 4px 8px;
+  font-size: 14px;
+}
+
+#dd-directory:not([open]) .ci-dd__menu {
+  display: none;
+}
+
+.ci-user__btn {
+  padding: 6px 8px;
+  border-radius: 999px;
+}
+
+/* Avatar circulaire avec initiale de l’utilisateur */
+.ci-user__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: var(--brand-red);
+  color: #fff;
+  font-weight: 700;
+  flex: 0 0 32px;
+}
+.ci-user__name {
+  font-weight: 700;
+  letter-spacing: .2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ci-user__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--brand-red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.ci-admin-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--brand-red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  padding: 0 5px;
+}
+
+/* Menu utilisateur (summary + liste d’actions)
+ * Aligné à droite du bouton au lieu de s’ouvrir vers la gauche. */
+.ci-user__menu {
+  right: 0;
+  left: auto;
+}
+
+/* Lien de connexion quand l’utilisateur n’est pas authentifié
+ * Style "pill" rouge visible, cohérent avec la colorimétrie du header. */
+.ci-user__login {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--brand-red);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  border: 1px solid rgba(0, 0, 0, .08);
+}
+.ci-user__login:hover {
+  filter: brightness(.96);
+}
+
+/* Ancrage du menu Admin à droite de son toggle */
+#dd-admin .ci-dd__menu {
+  left: auto;
+  right: 0;
+}
+
+/* RESPONSIVE */
+
+/* Large desktop : alignement des principaux conteneurs sur 1200px
+ * Ici on recadre aussi <main> pour garder une grille cohérente sur tout le site. */
+@media (min-width: 1200px){
+  .ci-header__inner{
+    width: 1200px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  main.page,
+  body > main,
+  body > main#main{
+    width: 1200px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Medium / small desktop
+ * On réduit légèrement le logo et on masque le nom utilisateur pour gagner de la place. */
+@media (max-width: 900px) {
+  .ci-header__logo {
+    height: 96px;
+  }
+  .ci-user__name {
+    display: none;
+  }
+}
+
+/* Mobile : navigation sous le bloc logo / utilisateur
+ * - la nav passe en ligne complète
+ * - paddings réduits pour limiter la hauteur du header. */
+@media (max-width: 600px) {
+  .ci-header__inner {
+    gap: 10px;
+  }
+  .ci-header__logo {
+    height: 72px;
+  }
+  .ci-nav {
+    order: 3;
+    margin: 6px 0 0;
+    display: none;
+  }
+  .ci-nav__link,
+  .ci-dd__toggle {
+    padding: 6px 9px;
+  }
+  .ci-mobile-hamburger {
+    display: inline-flex;
+  }
+  #dd-directory .ci-dd__menu,
+  #dd-admin .ci-dd__menu {
+    display: flex;
+  }
+  .ci-nav__sub {
+    display: none !important;
+  }
+  .ci-header.ci-mobile-nav-visible .ci-nav-area .ci-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    width: min(220px, 90vw);
+    padding: 12px;
+    background: #fff;
+    z-index: 1100;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+  }
+  .ci-nav__link,
+  .ci-dd__toggle {
+    color: #111;
+  }
+  .ci-header.ci-mobile-nav-visible .ci-nav-area .ci-dd__toggle {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .ci-header.ci-mobile-nav-visible .ci-nav-area .ci-dd__menu {
+    position: static;
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+}

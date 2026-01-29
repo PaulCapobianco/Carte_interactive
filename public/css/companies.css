@@ -1,0 +1,365 @@
+/* site_carte_interactive_refacto/public/css/companies.css */
+
+:root{
+  --fg:#111827;
+  --muted:#6b7280;
+  --bd:#e5e7eb;
+  --card:#ffffff;
+  --bg:#ffffff;
+  --btn:#111827;
+  --btnfg:#fff;
+  --danger:#dc2626;
+  --link:#1d4ed8;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+*{ box-sizing:border-box; }
+
+/* Wrapper page admin */
+main.page{
+  flex:1 0 auto;
+  max-width:1200px;
+  margin:0 auto;
+  padding:24px 18px 32px;
+  padding-left:max(18px,var(--safe-l));
+  padding-right:max(18px,var(--safe-r));
+  width:100%;
+}
+
+/* Liens */
+a{ color:var(--link); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+
+/* Alerts */
+.alert{
+  padding:10px 12px; margin:10px 0; border-radius:10px; font-size:14px;
+}
+.alert.error{ background:#ffe6e6; border:1px solid #ffb3b3; }
+.alert.ok{ background:#e8fff0; border:1px solid #b2f2c0; }
+
+/* Barre */
+.bar{
+  background:#f9fafb;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:stretch;
+  margin-bottom:16px;
+}
+
+/* espace flexible dans la barre (entre export et filtres) */
+.bar .bar-spacer{ flex:1 1 auto; }
+
+@media (min-width:768px){
+  .bar{
+    flex-direction:row;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+}
+
+/* Boutons */
+:where(a.btn, button.btn){
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:10px;
+  border:1px solid transparent;
+  background:var(--btn);
+  color:var(--btnfg);
+  cursor:pointer;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:400;
+  line-height:1.2;
+  min-height:38px;
+  white-space:nowrap;
+}
+a.btn:link,
+a.btn:visited,
+a.btn:hover,
+a.btn:active{
+  color:var(--btnfg) !important;
+  text-decoration:none !important;
+}
+button.btn{ color:var(--btnfg) !important; }
+:where(a.btn, button.btn):hover{ filter:brightness(.95); }
+.btn.secondary{ background:#1f2937; color:#fff !important; }
+.btn.btn-danger{ background:var(--danger); color:#fff !important; }
+.btn svg, .btn .icon{ width:16px; height:16px; display:block; }
+.btn .icon path{ fill:currentColor; }
+
+/* Inputs */
+.input,
+.select,
+textarea,
+input[type="text"],
+select{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  background:#fff;
+  font:inherit;
+}
+.input:focus,
+.select:focus,
+textarea:focus,
+input[type="text"]:focus,
+select:focus{
+  outline:none;
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* Cards */
+.card{
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:16px 18px;
+}
+
+.card-add-company{
+  background:#f9fafb;
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:16px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.card-add-company h2{ margin:0 0 6px 0; font-size:18px; }
+.card-add-company p{ margin:0 0 8px 0; font-size:14px; color:var(--muted); }
+
+/* Grille formulaire */
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+}
+@media (min-width:720px){
+  .form-grid{ grid-template-columns:1fr 1fr; }
+}
+
+/* =========================================================
+   FILTRES (FIX ECRASEMENT GLOBAL) — mobile-first
+   ========================================================= */
+
+/* on cible précisément le form.filters DANS la bar-filters */
+body.page-admin-companies .bar-filters form.filters{
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  align-items:end;
+  margin:0;
+}
+
+/* labels full width, pas de min-width imposé */
+body.page-admin-companies .bar-filters form.filters label{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:14px;
+  width:100%;
+  min-width:0;
+}
+
+/* actions en bas sur mobile */
+body.page-admin-companies .bar-filters form.filters .filters-actions{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+body.page-admin-companies .bar-filters form.filters .filters-actions .btn{
+  width:100%;
+  justify-content:center;
+}
+
+/* >= 640px : 2 colonnes */
+@media (min-width:640px){
+  body.page-admin-companies .bar-filters form.filters{
+    grid-template-columns:repeat(2, minmax(0,1fr));
+  }
+}
+
+/* >= 960px : 6 colonnes (tout sur une ligne) */
+@media (min-width:960px){
+  body.page-admin-companies .bar-filters form.filters{
+    grid-template-columns:repeat(6, minmax(0,1fr));
+  }
+  body.page-admin-companies .bar-filters form.filters .filters-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+  }
+  body.page-admin-companies .bar-filters form.filters .filters-actions .btn{
+    width:auto;
+    min-width:160px;
+  }
+}
+
+/* =========================================================
+   TABLE RESPONSIVE
+   ========================================================= */
+
+.table-responsive{
+  width:100%;
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  margin:18px auto 0;
+  border-collapse:collapse;
+  background:#fff;
+  font-size:14px;
+}
+
+th, td{
+  border:1px solid #e5e7eb;
+  padding:10px 12px;
+  vertical-align:middle;
+  text-align:center;
+}
+
+th{
+  background:#f7f7f7;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+th.col-check{ min-width:110px; }
+
+.col-check-label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:4px;
+  text-transform:none;
+}
+
+tbody tr:nth-child(even){ background:#f9fafb; }
+
+/* mode cartes par défaut */
+.table-responsive table,
+.table-responsive thead,
+.table-responsive tbody,
+.table-responsive th,
+.table-responsive td,
+.table-responsive tr{
+  display:block;
+  width:100%;
+}
+
+.table-responsive thead{
+  position:absolute;
+  top:-9999px;
+  left:-9999px;
+  height:0;
+  width:0;
+  overflow:hidden;
+}
+
+.table-responsive tr{
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  margin-bottom:12px;
+  padding:8px;
+  background:#fff;
+}
+
+.table-responsive td{
+  border:none;
+  border-bottom:1px solid #f1f5f9;
+  position:relative;
+  padding:10px 10px 10px 9.5em;
+  min-height:2.2em;
+  overflow-x:hidden;
+  word-break:break-word;
+  overflow-wrap:anywhere;
+  text-align:left;
+}
+
+.table-responsive td:last-child{ border-bottom:none; }
+
+.table-responsive td::before{
+  content:attr(data-label);
+  position:absolute;
+  left:10px;
+  top:10px;
+  width:8.5em;
+  white-space:nowrap;
+  font-weight:600;
+  color:#6b7280;
+  text-align:left;
+}
+
+.table-responsive td.col-actions{ white-space:normal; }
+.table-responsive td.col-actions .btn{
+  display:inline-flex;
+  margin:4px 4px 0 0;
+  width:auto;
+}
+
+/* desktop : retour au tableau */
+@media (min-width:980px){
+  .table-responsive table{ display:table; table-layout:auto; }
+  .table-responsive thead{
+    display:table-header-group;
+    position:static; height:auto; width:auto; overflow:visible;
+  }
+  .table-responsive tbody{ display:table-row-group; }
+  .table-responsive tr{
+    display:table-row; border:0; border-radius:0; margin-bottom:0; padding:0; background:transparent;
+  }
+  .table-responsive td,
+  .table-responsive th{
+    display:table-cell; border:1px solid #e5e7eb; padding:10px 12px; position:static; min-height:auto; text-align:center;
+  }
+  .table-responsive td::before{ content:none; }
+
+  body.page-admin-companies th.col-nom,
+  body.page-admin-companies td.col-nom{ width:26%; text-align:left; white-space:normal; word-break:break-word; }
+  body.page-admin-companies th.col-ville,
+  body.page-admin-companies td.col-ville{ width:18%; text-align:left; white-space:normal; word-break:break-word; }
+  body.page-admin-companies th.col-typologie,
+  body.page-admin-companies td.col-typologie{ width:18%; text-align:left; white-space:normal; word-break:break-word; }
+  body.page-admin-companies th.col-parent,
+  body.page-admin-companies td.col-parent{ width:18%; text-align:left; white-space:normal; word-break:break-word; }
+  body.page-admin-companies th.col-check,
+  body.page-admin-companies td.col-check{ width:110px; white-space:nowrap; }
+  body.page-admin-companies th.col-actions,
+  body.page-admin-companies td.col-actions{ width:200px; white-space:nowrap; }
+}
+
+.hint{ color:#666; font-size:13px; }
+
+/* Titres centrés */
+body.page-admin-companies h1,
+body.page-admin-companies h2{
+  text-align:center;
+}
+
+/* Largeur homogène des blocs */
+body.page-admin-companies .bar-filters,
+body.page-admin-companies .card-add-company,
+body.page-admin-companies .bulk-actions,
+body.page-admin-companies .card-companies-list{
+  max-width:1200px;
+  width:100%;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+body.page-admin-companies #bulkForm{ margin-bottom:24px; }
+body.page-admin-companies .card-add-company{ margin-bottom:18px; }

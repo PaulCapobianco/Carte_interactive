@@ -1,0 +1,456 @@
+/* site_carte_interactive_refacto/public/css/home.css */
+
+/* Palette et variables globales pour l’accueil (inspirée du login) */
+:root{
+  --fg:#111827;
+  --muted:#6b7280;
+  --bd:#e5e7eb;
+  --btn:#111827;
+  --btnfg:#fff;
+  --card:#ffffff;
+  --bg:#f6f8fb;
+  --link:#2563eb;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+*{ box-sizing:border-box; }
+
+html,
+body{
+  width:100%;
+  min-height:100%;
+  margin:0;
+  font-family:"Caviar Dreams", system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--fg);
+  background:
+    radial-gradient(1200px 600px at 110% -10%, rgba(238,40,59,.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(37,99,235,.10), transparent 55%),
+    var(--bg);
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  width:100%;
+  min-height:140px;
+  background-image:
+    linear-gradient(180deg, rgba(2,6,23,.55), rgba(2,6,23,.35)),
+    url('../img/fond2.webp');
+  background-size:cover;
+  background-position:center;
+  border-bottom:4px solid var(--btn);
+}
+
+.hero__inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:18px 16px;
+  min-height:inherit;
+  display:flex;
+  align-items:flex-end;
+}
+
+.hero__title{
+  margin:0;
+  color:#fff;
+  font-size:26px;
+  letter-spacing:.2px;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+
+/* ---------- LAYOUT ---------- */
+.main-home{
+  min-height:calc(100vh - 100px);
+  display:flex;
+  justify-content:center;
+  padding:24px 12px 32px; /* mobile-first: un peu plus compact */
+}
+
+.card{
+  width:min(96vw,1180px);
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:20px;
+  box-shadow:0 26px 60px rgba(2,6,23,.12);
+  padding:20px 18px 22px; /* mobile-first */
+}
+
+.home-card{
+  display:flex;
+  flex-direction:column;
+  gap:18px; /* mobile-first */
+}
+
+@media (max-width: 900px) {
+  .home-latest {
+    display:none;
+  }
+}
+
+/* Fix largeur des cards imbriquées */
+.home-card .card{
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+}
+
+.card-inner{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* ---------- MAP + TOOLBAR ---------- */
+.mapwrap{
+  border:1px solid var(--bd);
+  border-radius:16px;
+  overflow:hidden; /* garde coins arrondis pour la carte */
+  background:#fff;
+}
+
+/* MOBILE-FIRST : filtres en grille, pas de rognage */
+.toolbar{
+  padding:12px;
+  display:grid;
+  grid-template-columns:1fr; /* 1 colonne par défaut */
+  gap:10px 12px;
+  border-bottom:1px solid var(--bd);
+  background:#fafafa;
+  overflow:visible;          /* évite rognage des UI */
+  position:relative;
+  z-index:2;
+}
+
+.toolbar strong{
+  grid-column:1 / -1;
+  margin-bottom:2px;
+  font-size:13px;
+}
+
+.toolbar label{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  width:100%;
+  min-width:0;        /* IMPORTANT : supprime le min-width desktop */
+  text-transform:uppercase;
+  font-size:13px;
+}
+
+.toolbar .select,
+.toolbar input[name="q"],
+.toolbar #q{
+  height:38px;
+  min-width:0;
+  width:100%;
+}
+
+.toolbar-actions{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:1fr 1fr; /* 2 boutons côte à côte en mobile */
+  gap:8px;
+  align-items:center;
+  margin-left:0;
+}
+
+.toolbar .btn,
+.toolbar .btn.secondary{
+  width:100%;
+  justify-content:center;
+}
+
+/* la carte */
+#map{
+  width:100%;
+  height:clamp(320px,58vh,620px);
+}
+
+/* ---------- HOME LATEST ---------- */
+.home-latest{ margin:0; }
+
+.home-latest-card{
+  padding:16px;
+  border-radius:14px;
+  border:1px solid var(--bd);
+  box-shadow:0 10px 24px rgba(2,6,23,.08);
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+
+.home-latest__title{
+  margin:0 0 12px;
+  font-size:20px;
+}
+
+.home-latest__table-wrap{ overflow-x:auto; }
+
+
+/* ---------- FORMS / BUTTONS ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:10px;
+  background:var(--btn);
+  color:var(--btnfg);
+  text-decoration:none;
+  border:1px solid transparent;
+  cursor:pointer;
+  line-height:1.2;
+  white-space:nowrap;
+  font-family:inherit;
+  font-size:14px;
+}
+
+.btn:hover{ filter:brightness(.96); }
+.btn.secondary{ background:#1f2937; }
+.btn.small{ padding:6px 10px; font-size:14px; }
+
+.btn.ghost{
+  background:#fff;
+  color:#111827;
+  border:1px solid var(--bd);
+}
+
+.btn svg{
+  width:16px;
+  height:16px;
+  display:block;
+}
+
+.input,
+.select{
+  padding:8px 10px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  background:#fff;
+  width:100%;
+}
+
+/* ---------- TABLE ---------- */
+.recent-table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+}
+
+.recent-table th,
+.recent-table td{
+  border:1px solid var(--bd);
+  padding:8px;
+  text-align:center;
+}
+
+.recent-table th{ background:#f9fafb; }
+
+.recent-table td[data-label="Nom"],
+.recent-table td[data-label="Ville"],
+.recent-table td[data-label="Typologie"]{
+  text-transform:uppercase;
+}
+
+.recent-table__name-link{
+  color:var(--link);
+  font-weight:600;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.recent-table__name-link:hover,
+.recent-table__name-link:focus-visible{
+  text-decoration:underline;
+}
+
+.actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.badge{
+  background:#111827;
+  color:#fff;
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:12px;
+}
+
+.home-latest__empty{ margin:0; }
+
+/* ---------- LEAFLET POPUP ---------- */
+.leaflet-popup.company-popup{
+  max-width:min(90vw,420px) !important;
+}
+
+.leaflet-popup.company-popup .leaflet-popup-content{
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+
+.company__url{
+  display:inline-block;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  text-decoration:underline;
+  color:var(--link);
+}
+
+.leaflet-container img.leaflet-tile,
+.leaflet-tile{
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  image-rendering:auto !important;
+}
+
+.leaflet-container img{ max-width:none !important; }
+
+/* =========================================================
+   ENHANCEMENTS DESKTOP (min-width) — mobile-first
+   ========================================================= */
+
+/* >= 600px : toolbar redevient flex/desktop */
+@media (min-width:600px){
+  .main-home{
+    padding:32px 16px 40px;
+  }
+
+  .card{
+    padding:28px 30px 32px;
+  }
+
+  .home-card{
+    gap:24px;
+  }
+
+  .toolbar{
+    display:flex;
+    align-items:flex-end;     /* ✅ aligne tout sur la même baseline */
+    gap:12px;
+    flex-wrap:wrap;
+    padding:14px 16px;
+  }
+
+  /* ✅ le titre prend une ligne entière pour éviter les décalages */
+  .toolbar strong{
+    flex:0 0 100%;
+    margin:0 0 6px 0;
+    font-size:13px;
+  }
+
+  .toolbar label{
+    flex:1 1 210px;   /* ✅ base homogène */
+    min-width:200px;
+  }
+
+  .toolbar-actions{
+    display:flex;
+    gap:10px;
+    align-items:flex-end; /* ✅ même alignement vertical */
+    flex-wrap:wrap;
+    margin-left:auto;
+  }
+
+  .toolbar .btn,
+  .toolbar .btn.secondary{
+    width:140px;
+    justify-content:center;
+  }
+}
+
+/* >= 820px : tableau responsive -> version desktop */
+@media (min-width:820px){
+  /* rien à faire ici : on garde behaviour desktop par défaut */
+}
+
+/* <= 820px : version “cards” du tableau (comme avant) */
+@media (max-width:820px){
+  .recent-table,
+  .recent-table thead,
+  .recent-table tbody,
+  .recent-table th,
+  .recent-table td,
+  .recent-table tr{
+    display:block;
+    width:100%;
+  }
+
+  .recent-table thead{
+    position:absolute;
+    top:-9999px;
+    left:-9999px;
+  }
+
+  .recent-table tr{
+    border:1px solid var(--bd);
+    border-radius:12px;
+    margin:10px 0;
+    padding:10px;
+    background:#fff;
+  }
+
+  .recent-table td{
+    border:none;
+    border-bottom:1px solid #f1f5f9;
+    position:relative;
+    padding:10px 10px 10px 7.5em;
+    min-height:2.2em;
+    text-align:left;
+  }
+
+  .recent-table td:last-child{
+    border-bottom:none;
+    padding-left:10px;
+  }
+
+  .recent-table td::before{
+    content:attr(data-label);
+    position:absolute;
+    left:10px;
+    top:10px;
+    width:6.5em;
+    white-space:nowrap;
+    font-weight:600;
+    color:#6b7280;
+  }
+
+  .recent-table td[data-label="Voir"]{
+    padding-left:10px;
+  }
+
+  .recent-table td[data-label="Voir"]::before{
+    position:static;
+    display:block;
+    width:auto;
+    margin:0 0 6px;
+    left:auto;
+    top:auto;
+  }
+
+  .recent-table td[data-label="Voir"] .actions .btn{
+    flex:1 1 100%;
+    justify-content:center;
+  }
+
+  .recent-table{
+    background:transparent;
+  }
+}
+
+/* >= 900px : ajuste la hauteur de la map */
+@media (min-width:900px){
+  #map{
+    height:clamp(320px,55vh,580px);
+  }
+}

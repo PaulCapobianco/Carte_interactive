@@ -1,0 +1,296 @@
+/* site_carte_interactive_refacto/public/css/footer.css
+ *
+ * Styles du footer global (informations, liens, contact et modale cookies).
+ */
+
+/* Police cohérente avec l’en-tête
+ * On importe la feuille de fontes pour pouvoir utiliser "Caviar Dreams". */
+@import url('fonts.css');
+
+/* Application de la police "Caviar Dreams" sur tout le footer
+ * (y compris les descendants) pour assurer une identité visuelle forte
+ * sans impacter le reste du site. */
+.ci-footer,
+.ci-footer * {
+  font-family: "Caviar Dreams", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Palette de couleurs spécifique au footer
+ * Définie en variables CSS pour permettre un éventuel theming global
+ * (mode sombre, changement de charte, etc.) avec un risque limité. */
+.ci-footer {
+  --brand-red:   #EE283B;
+  --brand-black: #E6E7E8;
+  --brand-gray:  #E6E7E8;
+  --white:       #fff;
+  --ink:         #231F20;
+  --ink-muted:   #4b5563;
+  --hover-bg:    rgba(0,0,0,.06);
+  --ring:        rgba(0,0,0,.12);
+}
+
+/* Footer pleine largeur, compatible avec un layout en flex-column
+ * - background en léger dégradé pour donner du relief
+ * - border-top rouge pour rappeler la couleur de marque. */
+.ci-footer {
+  width: 100%;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.02) 0%, rgba(0,0,0,.06) 100%),
+    var(--brand-black);
+  border-top: 4px solid var(--brand-red);
+  margin-top: auto;
+}
+
+/* Grille de contenu centrée dans la page
+ * 3 colonnes sur desktop : identité / liens / coordonnées. */
+.ci-footer__grid {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 24px 16px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.2fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Bloc d’identité : logo + nom + baseline */
+.ci-footer__brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.ci-footer__logoimg {
+  display: block;
+  height: 126px;
+  width: auto;
+}
+.ci-footer__brandname {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ci-footer__tagline {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* Titres de colonnes (Liens utiles, Informations contact, etc.) */
+.ci-footer__title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Bloc générique d’une colonne du footer */
+.ci-footer__block {
+  min-width: 0;
+}
+
+/* Liste des liens réglementaires / utilitaires */
+.ci-footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+/* Liens et pseudo-liens (bouton "Préférences cookies")
+ * stylés comme des pill boutons cliquables. */
+.ci-footer__links a,
+.ci-footer__linklike {
+  font-size: 15px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+  padding: 6px 8px;
+  border-radius: 10px;
+  display: inline-block;
+  transition: background .15s ease, color .15s ease;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+}
+.ci-footer__links a:hover,
+.ci-footer__linklike:hover {
+  background: var(--hover-bg);
+}
+
+/* Bloc coordonnées / informations de contact
+ * Utilise <address> mais neutralise font-style. */
+.ci-footer__contact {
+  font-style: normal;
+  display: grid;
+  gap: 8px;
+  color: var(--ink);
+}
+
+/* Ligne d’adresse, téléphone, e-mail :
+ * icon + texte alignés sur une grille 2 colonnes.
+ * align-items: center pour centrer verticalement l’icône avec la première ligne de texte. */
+.ci-footer__contact p {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.45;
+  min-width: 0;
+}
+
+/* Icônes de contact : taille forcée pour garantir l’alignement
+ * quel que soit le SVG utilisé. */
+.ci-footer svg.ci-icon {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0;
+  display: block;
+  color: var(--ink);
+}
+
+/* Adresse tronquée proprement quand l’espace horizontal est limité. */
+.ci-addr {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Liens de contact (tel/mail) : couleur figée pour
+ * ne pas diverger visuellement du texte normal du footer. */
+.ci-footer__contact a,
+.ci-footer__contact a:visited,
+.ci-footer__contact a:hover,
+.ci-footer__contact a:focus {
+  color: var(--ink) !important;
+  text-decoration: none;
+  outline: none;
+}
+.ci-footer__contact a:hover {
+  text-decoration: underline;
+}
+
+/* Bandeau inférieur (mentions / copyright)
+ * Bande sombre à fond plein en bas de page. */
+.ci-footer__bottom {
+  background: #231F20;
+  color: #fff;
+  text-align: center;
+  padding: 10px 14px;
+  border-top: 1px solid var(--ring);
+  font-size: 13px;
+  line-height: 1.35;
+  width: 100%;
+}
+
+/* Modale de gestion des cookies et boutons associés
+ * basée sur l’élément natif <dialog>. */
+.ci-cookiemodal {
+  border-radius: 16px;
+  border: 1px solid var(--ring);
+  padding: 0;
+  max-width: 420px;
+  width: 90vw;
+}
+.ci-cookiemodal__header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ring);
+}
+.ci-cookiemodal__body {
+  padding: 14px 16px;
+}
+.ci-cookiemodal__footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--ring);
+  display: flex;
+  justify-content: flex-end;
+}
+.ci-cookiemodal__group {
+  margin: 12px 0;
+  padding: 0;
+  border: 0;
+}
+.ci-cookiemodal__hint {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+/* Boutons internes à la modale de cookies */
+.ci-btn {
+  font: inherit;
+  border-radius: 10px;
+  padding: 8px 14px;
+  border: 0;
+  cursor: pointer;
+}
+.ci-btn--primary {
+  background: #111827;
+  color: #fff;
+}
+
+/* Commutateur visuel (switch) pour les options
+ * (même si ici le seul switch est en lecture seule / disabled). */
+.ci-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Ajustements responsives du footer
+ * - passage en une seule colonne de la grille
+ * - tailles et paddings réduits sur petits écrans. */
+@media (max-width: 960px) {
+  .ci-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px 14px;
+  }
+  .ci-footer__brand {
+    align-items: center;
+    text-align: center;
+  }
+  .ci-footer__logoimg {
+    height: 96px;
+  }
+  .ci-footer__brandname {
+    font-size: 18px;
+  }
+  .ci-footer__title {
+    font-size: 16px;
+  }
+  .ci-footer__contact p {
+    grid-template-columns: 18px 1fr;
+  }
+  .ci-footer svg.ci-icon {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  .ci-footer__bottom {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Affinage pour les très petits écrans
+ * (réduction supplémentaire du padding et de la taille du logo/titres). */
+@media (max-width: 480px) {
+  .ci-footer__grid {
+    padding: 14px 10px;
+    gap: 14px;
+  }
+  .ci-footer__logoimg {
+    height: 72px;
+  }
+  .ci-footer__brandname {
+    font-size: 17px;
+  }
+  .ci-footer__title {
+    font-size: 15.5px;
+  }
+}

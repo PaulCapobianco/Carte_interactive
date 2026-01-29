@@ -1,0 +1,270 @@
+/* site_carte_interactive_refacto/public/css/register.css */
+
+/* Variables de thème pour la page d'inscription
+ * - fond, couleurs de carte, texte, bordures et focus
+ * - centralise la palette pour faciliter les ajustements visuels. */
+:root {
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --bd:#e5e7eb;
+  --brand:#EE283B;
+  --focus:#2563eb;
+}
+
+/* Box-model unifié pour tous les éléments
+ * afin de limiter les effets de débordement avec padding/border. */
+*{
+  box-sizing:border-box;
+}
+
+/* html/body pleine hauteur pour permettre le centrage vertical
+ * via flex sur le body. */
+html,
+body{
+  height:100%;
+}
+
+/* Layout global de la page d'inscription
+ * - fond en dégradé radial (lié à la couleur de marque)
+ * - flex column pour pouvoir caler un éventuel footer en bas. */
+body{
+  margin:0;
+  font-family:"Caviar Dreams", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 110% -10%, rgba(238,40,59,.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(37,99,235,.10), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Bandeau supérieur
+ * - visuel de fond (image + overlay sombre)
+ * - sert de "header" visuel pour la page d'inscription. */
+.hero{
+  position:relative;
+  width:100%;
+  min-height:140px;
+  background-image:
+    linear-gradient(180deg, rgba(2,6,23,.55), rgba(2,6,23,.35)),
+    url("img/fond2.webp");
+  background-size:cover;
+  background-position:center;
+  border-bottom:4px solid var(--brand);
+}
+
+/* Sur écrans plus larges, on donne un peu plus de hauteur au bandeau. */
+@media (min-width:900px){
+  .hero{
+    min-height:160px;
+  }
+}
+
+/* Conteneur interne du hero, centré et aligné
+ * sur les autres pages (max-width 1200px). */
+.hero__inner{
+  max-width:1200px;
+  margin-inline:auto;
+  padding:18px 16px;
+  display:flex;
+  align-items:flex-end;
+  min-height:inherit;
+}
+
+/* Titre principal dans le bandeau (ex. "Créer un compte") */
+.hero__title{
+  margin:0;
+  color:#fff;
+  font-size:24px;
+  letter-spacing:.2px;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+
+/* Zone principale
+ * - centre la carte d'inscription au milieu de la page. */
+.main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px 16px 32px;
+}
+
+/* Carte formulaire
+ * - conteneur visuel pour le formulaire d'inscription. */
+.card{
+  width:min(92vw, 560px);
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:16px;
+  box-shadow:0 20px 50px rgba(2,6,23,.06);
+  padding:24px;
+}
+
+/* Bloc logo / identité en haut de la carte */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+  justify-content:center;
+}
+
+.brand img{
+  height:180px;
+  width:auto;
+  display:block;
+}
+
+/* Titre de la carte d'inscription */
+h1{
+  margin:10px 0 16px;
+  font-size:22px;
+  text-align:center;
+  letter-spacing:.2px;
+}
+
+/* Messages de statut
+ * - utilisé pour afficher les erreurs / confirmations après soumission. */
+.alert{
+  margin:10px 0 14px;
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:14px;
+}
+
+.alert--err{
+  color:#b91c1c;
+  background:#fee2e2;
+  border:1px solid #fecaca;
+}
+
+.alert--ok{
+  color:#065f46;
+  background:#ecfdf5;
+  border:1px solid #a7f3d0;
+}
+
+/* Grille du formulaire
+ * - deux colonnes sur desktop
+ * - repasse en une colonne sur petits écrans. */
+.grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+@media (max-width:520px){
+  .grid-2{
+    grid-template-columns:1fr;
+  }
+}
+
+/* Libellés des champs du formulaire */
+label{
+  display:block;
+  margin:12px 0 6px;
+  font-weight:700;
+}
+
+/* Champs de saisie génériques (nom, email, etc.) */
+.input{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--bd);
+  border-radius:10px;
+  font:inherit;
+  background:#fff;
+}
+
+.input:focus{
+  outline:none;
+  border-color:var(--focus);
+  box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* Zone mot de passe + toggle
+ * - conteneur relatif pour le bouton d’affichage/masquage. */
+.pwd-wrap{
+  position:relative;
+}
+
+/* Bouton de toggle du mot de passe
+ * - aligné à droite de l’input mot de passe. */
+.pwd-toggle{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:8px;
+  padding:6px 8px;
+  cursor:pointer;
+  font-size:12px;
+}
+
+/* Bouton principal
+ * - CTA d’inscription, pleine largeur, avec dégradé sombre. */
+.btn{
+  width:100%;
+  padding:12px 14px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(180deg, #111827, #0b1220);
+  color:#fff;
+  cursor:pointer;
+  font-weight:800;
+}
+
+.btn:hover{
+  filter:brightness(.98);
+}
+
+/* Texte d’aide / liens complémentaires
+ * (ex. lien vers la page de connexion existante). */
+.hint{
+  margin-top:14px;
+  font-size:14px;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* Lien mis en avant dans le texte d’aide (connexion, CGU, etc.) */
+.link{
+  color:var(--focus);
+  text-decoration:none;
+  font-weight:700;
+}
+
+.link:hover{
+  text-decoration:underline;
+}
+
+@media (max-width: 900px) {
+  .brand img {
+    height: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand img {
+    height: 120px;
+  }
+}
+
+@media (max-width: 900px) {
+  .brand img {
+    height: 96px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand img {
+    height: 72px;
+  }
+}

@@ -1,0 +1,564 @@
+/* Palette et variables globales annuaire
+ * Palette commune à la page Annuaire, partagée entre les filtres,
+ * le tableau et les boutons. Permet de garder une identité visuelle
+ * cohérente et de centraliser les couleurs. */
+:root{
+  --fg:#111827;
+  --muted:#6b7280;
+  --bd:#e5e7eb;
+  --btn:#111827;
+  --btnfg:#fff;
+  --card:#ffffff;
+  --bg:#ffffff;
+  --link:#2563eb;
+  --danger:#dc2626;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+/* Normalisation du box-model sur tous les éléments
+ * (y compris pseudo-éléments) pour éviter les surprises
+ * de largeur avec padding/border. */
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+}
+
+/* Conteneur principal de la page (aligné sur Home)
+ * - largeur max à 1200px
+ * - padding latéral compatible mobile (safe areas). */
+main.page{
+  flex:1 0 auto;
+  max-width:1200px;
+  margin:0 auto;
+  padding:24px 18px 32px;
+  padding-left:max(18px,var(--safe-l));
+  padding-right:max(18px,var(--safe-r));
+  width:100%;
+}
+
+/* Boutons génériques annuaire
+ * Définition de la base .btn avec déclinaisons (secondary, small, ghost, danger).
+ * Utilisé autant pour les filtres que pour les actions ligne. */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:10px;
+  background:var(--btn);
+  color:var(--btnfg);
+  text-decoration:none;
+  border:1px solid transparent;
+  cursor:pointer;
+  line-height:1.2;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:400;
+}
+.btn:hover{
+  filter:brightness(.95);
+}
+.btn.secondary{
+  background:#1f2937;
+}
+.btn.small{
+  padding:6px 10px;
+  font-size:14px;
+}
+.btn.ghost{
+  background:#fff;
+  color:#111827;
+  border-color:var(--bd);
+}
+.btn.danger{
+  background:var(--danger);
+  color:#fff;
+}
+.btn svg{
+  width:16px;
+  height:16px;
+  display:block;
+}
+
+/* Champs simples (inputs / selects)
+ * Style minimum réutilisé dans la toolbar de filtres. */
+.input,
+.select{
+  padding:8px 10px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  background:#fff;
+}
+
+/* Carte générique
+ * Peut servir de wrapper visuel autour du tableau ou de sections. */
+.card{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:14px;
+}
+
+/* Tableau principal de l’annuaire
+ * Base du listing des entreprises, qui sera ensuite transformé
+ * en cartes sur mobile via la section responsive. */
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  margin:0 auto;
+}
+th,
+td{
+  border:1px solid var(--bd);
+  padding:8px;
+  text-align:center;
+}
+th{
+  background:#f9fafb;
+}
+
+/* Nom d’entreprise systématiquement en majuscules
+ * Sélecteur basé sur data-label pour cibler la colonne "Nom"
+ * même en mode tableau responsive (data-label conservé). */
+table td[data-label="Nom"]{
+  text-transform:uppercase;
+}
+
+.directory-link{
+  color:var(--link);
+  font-weight:600;
+  text-decoration:none;
+}
+
+.directory-link:hover,
+.directory-link:focus-visible{
+  text-decoration:underline;
+}
+
+/* Barre de filtres
+ * Forçage en uppercase de tous les éléments internes (labels, options...).
+ * Donne un aspect plus "admin" visuellement marqué. */
+.filters *{
+  text-transform:uppercase;
+}
+
+/* Toolbar de filtres (formulaire au-dessus du tableau)
+ * - layout flex sur desktop
+ * - bascule en grid dans les media queries mobiles. */
+.toolbar{
+  padding:10px 12px;
+  display:flex;
+  align-items:flex-end;
+  gap:12px;
+  border:1px solid var(--bd);
+  border-radius:12px;
+  background:#fafafa;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+
+/* Labels de la barre de filtres
+ * Chaque label regroupe son texte + son champ sur une mini colonne. */
+.toolbar label{
+  display:inline-grid;
+  gap:4px;
+  min-width:200px;
+  flex:1 1 200px;
+}
+
+.toolbar-actions{
+  display:flex;
+  flex:1 1 100%;
+  gap:10px;
+  align-items:center;
+  flex-wrap:nowrap;
+  justify-content:flex-start;
+  min-width:200px;
+}
+
+/* Champ de recherche étirable
+ * On lui donne plus de place que les sélecteurs afin de privilégier
+ * la saisie texte lorsque l’espace le permet. */
+.toolbar input[name="q"]{
+  min-width:260px;
+  flex:1 1 260px;
+}
+
+/* Boutons Appliquer / Réinitialiser dans la toolbar
+ * Forcés en style "primaire" (pas de variante secondary ici)
+ * pour garder une hiérarchie claire dans la barre. */
+.toolbar .btn,
+.toolbar .btn.secondary{
+  background:var(--btn);
+  color:var(--btnfg);
+  border-color:transparent;
+  width:160px;
+  justify-content:center;
+  align-self:flex-end;
+  margin-top:4px;
+  white-space:nowrap;
+}
+
+/* Espacement horizontal entre les deux boutons de la toolbar */
+.toolbar .btn + .btn{
+  margin-left:8px;
+}
+
+.toolbar-actions .btn{
+  flex:0 0 160px;
+  width:160px;
+}
+
+.toolbar-actions .btn + .btn{
+  margin-left:0;
+}
+
+/* Card pour les filtres */
+.directory-filter-card{
+  padding:16px;
+  margin:0 auto 24px;
+  max-width:1240px;
+  width:min(96vw,1240px);
+  border:1px solid var(--bd);
+  border-radius:14px;
+  background:var(--card);
+  box-shadow:0 20px 40px rgba(15,23,42,.08);
+}
+
+/* Carte contenant la liste des entreprises
+ * Enveloppe directe du tableau pour séparer visuellement de la toolbar. */
+.directory-list-card{
+  padding:14px;
+  width:min(96vw,1240px);
+  max-width:1240px;
+  margin:0 auto;
+}
+
+@media (min-width:900px){
+  .directory-list-card table{
+    width:100%;
+    table-layout:fixed;
+  }
+  .directory-list-card th,
+  .directory-list-card td{
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+}
+
+@media (max-width:900px){
+  .directory-list-card table,
+  .directory-list-card thead,
+  .directory-list-card tbody,
+  .directory-list-card th,
+  .directory-list-card td,
+  .directory-list-card tr{
+    display:block;
+    width:100%;
+  }
+
+  .directory-list-card thead{
+    position:absolute;
+    left:-9999px;
+    top:-9999px;
+  }
+
+  .directory-list-card tr{
+    border:1px solid var(--bd);
+    border-radius:12px;
+    margin:10px 0;
+    padding:10px;
+    background:#fff;
+  }
+
+  .directory-list-card td{
+    border:none;
+    border-bottom:1px solid #f1f5f9;
+    position:relative;
+    padding:10px 10px 10px 110px;
+    min-height:2.2em;
+    text-align:left;
+  }
+
+  .directory-list-card td:last-child{
+    border-bottom:none;
+  }
+
+  .directory-list-card td::before{
+    content:attr(data-label);
+    position:absolute;
+    left:10px;
+    top:10px;
+    width:96px;
+    white-space:nowrap;
+    font-weight:600;
+    color:#6b7280;
+    text-transform:capitalize;
+  }
+
+  .directory-list-card .actions{
+    justify-content:flex-start;
+    flex-wrap:wrap;
+  }
+  .directory-list-card .actions .btn{
+    flex:1 1 110px;
+    min-width:95px;
+    text-align:center;
+    white-space:normal;
+    padding:8px 10px;
+  }
+
+  .directory-list-card .actions .btn svg{
+    margin-right:4px;
+  }
+}
+
+@media (max-width:420px){
+  .directory-list-card .actions{
+    gap:6px;
+    flex-direction:column;
+  }
+  .directory-list-card .actions .btn{
+    width:100%;
+    flex:1 1 auto;
+  }
+}
+
+/* En-tête de la liste (titre centré) */
+.directory-list-header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:0 0 24px 0;
+}
+.directory-list-header h2{
+  margin:0;
+  font-size:22px;
+  text-align:center;
+  flex:1 1 100%;
+}
+
+.directory-header-form{
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  order:-1;
+  margin-right:auto;
+}
+.directory-header-form label{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:12px;
+  text-transform:uppercase;
+  color:#6b7280;
+}
+
+/* Badge “Page X / Y” pour l’annuaire
+ * Petit indicateur de pagination globale. */
+.badge-page{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:8px;
+  background:#111827;
+  color:#fff;
+  font-size:14px;
+  font-weight:400;
+  border:1px solid #111827;
+  white-space:nowrap;
+}
+
+/* Barre de contrôles sous le tableau (pagination, etc.)
+ * Contient le badge de page, la pagination et autres contrôles éventuels. */
+.controls{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin:8px 0 12px;
+}
+
+.pagination{
+  display:flex;
+  gap:4px;
+  justify-content:center;
+  flex-wrap:nowrap;
+  width:100%;
+  margin:16px 0 6px;
+}
+.pagination .pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 4px;
+  border-radius:12px;
+  background:#0f172a;
+  color:#f8fafc;
+  border:1px solid #0f172a;
+  box-shadow:0 2px 6px rgba(0,0,0,0.16);
+  text-decoration:none;
+  min-width:0;
+  text-align:center;
+  font-size:11px;
+  flex:1 1 0%;
+  line-height:1.15;
+  white-space:normal;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.pagination .pill:hover,
+.pagination .pill:focus-visible{
+  transform: translateY(-1px);
+  box-shadow:0 4px 10px rgba(15,23,42,0.35);
+}
+.pagination .pill.current{
+  background:#f8fafc;
+  color:#0f172a;
+  border-color:#d1d5db;
+}
+.pagination .pill.disabled{
+  background:#d9dce0;
+  border-color:#cbd5e1;
+  color:#1f2937;
+  box-shadow:none;
+  cursor:not-allowed;
+  pointer-events:none;
+}
+
+/* Boutons d’action ligne (voir / fiche)
+ * Groupés sur chaque ligne pour garder un alignement propre. */
+.actions{
+
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.directory-list-card .actions{
+  flex-wrap:nowrap;
+}
+
+/* Mode “cartes” sur mobile pour le tableau
+ * Technique classique :
+ *  - thead masqué
+ *  - chaque tr devient une carte
+ *  - chaque td expose son label via data-label::before. */
+@media (max-width:900px){
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr{
+    display:block;
+    width:100%;
+  }
+
+  thead{
+    position:absolute;
+    left:-9999px;
+    top:-9999px;
+  }
+
+  tr{
+    border:1px solid var(--bd);
+    border-radius:12px;
+    margin-bottom:12px;
+    background:#fff;
+  }
+
+  td{
+    border:none;
+    border-bottom:1px solid #f1f5f9;
+    position:relative;
+    padding:10px 10px 10px 9.5em;
+    min-height:2.2em;
+  }
+
+  td:last-child{
+    border-bottom:none;
+  }
+
+  td::before{
+    content:attr(data-label);
+    position:absolute;
+    left:10px;
+    top:10px;
+    width:8.5em;
+    white-space:nowrap;
+    font-weight:600;
+    color:#6b7280;
+  }
+}
+
+/* Adaptation mobile des filtres
+ * La toolbar passe en grille, avec les champs sur 2 colonnes puis 1. */
+@media (max-width:600px){
+  .toolbar{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 12px;
+  }
+
+  .toolbar label{
+    width:100%;
+  }
+
+  .toolbar .select,
+  .toolbar .input,
+  .toolbar input[name="q"]{
+    min-width:0;
+    width:100%;
+  }
+
+  .toolbar-actions{
+    grid-column:1 / -1;
+    justify-content:space-between;
+  }
+
+  .toolbar-actions .btn{
+    flex:1 1 50%;
+    width:auto;
+    min-width:0;
+  }
+}
+
+@media (max-width:430px){
+  .toolbar{
+    grid-template-columns:1fr;
+  }
+
+  .toolbar-actions{
+    flex-wrap:nowrap;
+    gap:8px;
+  }
+
+  .toolbar-actions .btn{
+    padding:10px 8px;
+    font-size:13px;
+  }
+}
+
+@media (min-width:520px){
+  .pagination{
+    flex-wrap:wrap;
+    gap:8px;
+    width:auto;
+  }
+
+  .pagination .pill{
+    padding:8px 12px;
+    font-size:14px;
+    min-width:82px;
+    flex:0 0 auto;
+    white-space:nowrap;
+    line-height:1.2;
+  }
+}

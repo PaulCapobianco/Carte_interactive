@@ -1,0 +1,262 @@
+/* site_carte_interactive_refacto/public/css/login.css
+ *
+ * Styles de la page d’authentification (bannière, carte de login, formulaires).
+ */
+
+/* Palette locale pour la page de login
+ * - valeurs regroupées ici pour faciliter l’évolution de la charte (fond, cartes, focus, etc.). */
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --bd:#e5e7eb;
+  --brand:#EE283B;
+  --focus:#2563eb;
+}
+
+/* Normalisation du box-model sur toute la page
+ * pour éviter les surprises avec padding + bordures. */
+*{box-sizing:border-box}
+
+/* On s’assure que html et body occupent toute la hauteur
+ * pour permettre le layout flex du body (centrage vertical du formulaire). */
+html,
+body{
+  height:100%;
+}
+
+/* Layout global de la page de connexion
+ * - fond avec dégradés légers liés à la couleur de marque
+ * - flex column pour "coller" le contenu au footer. */
+body{
+  margin:0;
+  font-family:"Caviar Dreams", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 110% -10%, rgba(238,40,59,.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(37,99,235,.10), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Bandeau supérieur (visuel + titre)
+ * - image de fond + overlay sombre pour garder le texte lisible. */
+.hero{
+  position:relative;
+  width:100%;
+  min-height:140px;
+  background-image:
+    linear-gradient(180deg, rgba(2,6,23,.55), rgba(2,6,23,.35)),
+    url('../img/fond2.webp');
+  background-size:cover;
+  background-position:center;
+  border-bottom:4px solid var(--brand);
+}
+
+/* Sur écrans un peu plus grands, on donne un peu plus de hauteur au hero. */
+@media (min-width:900px){
+  .hero{
+    min-height:160px;
+  }
+}
+
+/* Conteneur interne du hero, centré sur la largeur du site. */
+.hero__inner{
+  max-width:1200px;
+  margin-inline:auto;
+  padding:18px 16px;
+  display:flex;
+  align-items:flex-end;
+  min-height:inherit;
+}
+
+/* Titre du hero (texte "Connexion" ou équivalent) */
+.hero__title{
+  margin:0;
+  color:#fff;
+  font-size:24px;
+  letter-spacing:.2px;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+
+/* Zone centrale contenant la carte de connexion
+ * - flex pour centrer la carte horizontalement et verticalement. */
+.main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px 16px 32px;
+}
+
+/* Carte principale de login
+ * - largeur limitée pour ne pas s’étaler sur grands écrans
+ * - shadow douce pour la détacher du fond. */
+.card{
+  width:min(92vw, 440px);
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:16px;
+  box-shadow:0 20px 50px rgba(2,6,23,.06);
+  padding:22px 22px 18px;
+}
+
+/* Bloc "marque" en haut de la carte (logo + nom) */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+  justify-content:center;
+}
+
+.brand img{
+  height:180px;
+  width:auto;
+  display:block;
+}
+
+/* Titre de la carte de login (ex. "Se connecter") */
+h1{
+  margin:6px 0 0;
+  font-size:22px;
+  text-align:center;
+  letter-spacing:.2px;
+}
+
+/* Messages de feedback (erreur / succès)
+ * - utilisés pour afficher les retours du backend (identifiants invalides, etc.). */
+.alert{
+  margin:10px 0;
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:14px;
+}
+
+.alert--err{
+  color:#b91c1c;
+  background:#fee2e2;
+  border:1px solid #fecaca;
+}
+
+.alert--ok{
+  color:#065f46;
+  background:#ecfdf5;
+  border:1px solid #a7f3d0;
+}
+
+/* Formulaire de connexion
+ * Libellés des champs (email, mot de passe). */
+label{
+  display:block;
+  margin:10px 0 6px;
+  font-weight:700;
+}
+
+/* Champ de saisie générique (email / mot de passe)
+ * - style standard utilisé aussi sur d’autres pages (forgot, etc.). */
+.input{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--bd);
+  border-radius:10px;
+  background:#fff;
+  font:inherit;
+}
+
+.input:focus{
+  outline:none;
+  border-color:var(--focus);
+  box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* Champ mot de passe avec bouton d’affichage
+ * .pwd-wrap sert de conteneur relatif pour positionner le toggle. */
+.pwd-wrap{
+  position:relative;
+}
+
+/* Bouton "afficher/masquer" le mot de passe
+ * - collé à droite du champ
+ * - taille réduite pour rester discret. */
+.pwd-toggle{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:8px;
+  padding:8px 10px;
+  cursor:pointer;
+  font-size:12px;
+  touch-action:manipulation;
+}
+
+/* Ligne actions (mot de passe oublié + bouton submit)
+ * - distribue l’espace entre le lien et le CTA. */
+.actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:8px;
+}
+
+/* Lien "mot de passe oublié" (ou autres liens contextuels) */
+.link{
+  color:var(--focus);
+  text-decoration:none;
+  font-weight:700;
+}
+
+.link:hover{
+  text-decoration:underline;
+}
+
+/* Bouton principal de connexion
+ * - rempli en largeur
+ * - dégradé sombre pour le mettre en avant par rapport au reste. */
+.btn{
+  width:100%;
+  padding:14px 16px;
+  border:0;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(180deg, #111827, #0b1220);
+  touch-action:manipulation;
+}
+
+.btn:hover{
+  filter:brightness(.98);
+}
+
+/* Texte complémentaire (lien vers inscription, mentions, etc.) */
+.meta{
+  margin-top:14px;
+  text-align:center;
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* Utilitaire de marge verticale (espacement supplémentaire ciblé) */
+.mt-12{
+  margin-top:12px;
+}
+
+@media (max-width: 900px) {
+  .brand img {
+    height: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand img {
+    height: 120px;
+  }
+}

@@ -1,0 +1,22 @@
+/* site_carte_interactive/public/css/fonts.css */
+
+/* Déclaration de la police "Caviar Dreams" en version normale (regular).
+ * - font-display: swap pour éviter le flash de texte invisible (FOIT)
+ *   et favoriser le swap avec la police de secours pendant le chargement. */
+@font-face {
+  font-family: "Caviar Dreams";
+  src: url("../fonts/CaviarDreams.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Variante bold (gras) de la même famille "Caviar Dreams".
+ * Permet d'utiliser font-weight:700 sur les éléments sans changer de famille. */
+@font-face {
+  font-family: "Caviar Dreams";
+  src: url("../fonts/CaviarDreams_Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

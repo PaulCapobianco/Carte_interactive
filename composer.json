@@ -1,0 +1,26 @@
+{
+  "name": "paul/site-carte-interactiv",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo": "*",
+    "phpmailer/phpmailer": "^6.10",
+    "vlucas/phpdotenv": "^5.6",
+    "twbs/bootstrap": "^5.3",
+    "phpoffice/phpspreadsheet": "^5.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/App/"
+    }
+  },
+  "scripts": {
+    "copy-frontend-assets": "bash -lc 'mkdir -p public/vendor && rm -rf public/vendor/bootstrap public/vendor/leaflet public/vendor/leaflet-markercluster && cp -r vendor/twbs/bootstrap/dist public/vendor/bootstrap && cp -r vendor/leaflet public/vendor/leaflet && cp -r vendor/leaflet-markercluster public/vendor/leaflet-markercluster'",
+    "post-install-cmd": [
+      "@copy-frontend-assets"
+    ],
+    "post-update-cmd": [
+      "@copy-frontend-assets"
+    ]
+  }
+}

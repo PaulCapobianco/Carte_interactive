@@ -1,0 +1,147 @@
+/* site_carte_interactive_refacto/public/css/verify.css */
+
+/* Palette locale de la page de vérification
+ * - couleurs de fond, cartes, texte, bordures et couleur de marque. */
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --bd:#e5e7eb;
+  --brand:#EE283B;
+}
+
+/* Box model unifié pour tout le document
+ * pour éviter les surprises avec padding / bordures. */
+*{box-sizing:border-box}
+
+/* html / body en pleine hauteur
+ * nécessaire pour que le flex sur body puisse centrer le contenu verticalement. */
+html,body{height:100%}
+
+/* Layout global de la page de vérification d’email
+ * - fond dégradé cohérent avec les autres pages auth
+ * - flex-column pour pouvoir plaquer un footer en bas si besoin. */
+body{
+  margin:0;
+  font-family:"Caviar Dreams", system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 110% -10%, rgba(238,40,59,.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(37,99,235,.10), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Bandeau supérieur
+ * - image de fond + overlay sombre pour garder un titre lisible
+ * - même visuel que les autres pages d’auth (cohérence UI). */
+.hero{
+  min-height:140px;
+  border-bottom:4px solid var(--brand);
+  background-image:
+    linear-gradient(180deg,rgba(2,6,23,.55),rgba(2,6,23,.35)),
+    url("img/fond2.webp");
+  background-size:cover;
+  background-position:center;
+}
+@media (min-width:900px){
+  .hero{min-height:160px}
+}
+
+/* Conteneur interne du bandeau, centré sur la grille 1200px du site. */
+.hero__inner{
+  max-width:1200px;
+  margin:auto;
+  padding:18px 16px;
+  display:flex;
+  align-items:flex-end;
+  min-height:inherit;
+}
+
+/* Titre de la page de vérification (ex. "Vérification de votre adresse e-mail") */
+.hero__title{
+  margin:0;
+  color:#fff;
+  font-size:24px;
+  letter-spacing:.2px;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+
+/* Zone principale
+ * - centre la carte de message dans la fenêtre. */
+.main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px 16px 32px;
+}
+
+/* Carte de message de vérification
+ * - affiche le résultat de la vérification (succès / erreurs) et les liens d’action éventuels. */
+.card{
+  width:min(92vw,560px);
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:16px;
+  box-shadow:0 20px 50px rgba(2,6,23,.06);
+  padding:24px;
+  text-align:center;
+}
+
+/* Bloc logo / marque en haut de la carte */
+.brand img{
+  height:180px;
+  width:auto;
+  display:block;
+  margin:0 auto 4px;
+}
+
+/* Titre interne de la carte (différent du titre du hero) */
+h1{
+  margin:8px 0 8px;
+  font-size:22px;
+}
+
+/* Message principal (statut de la vérification, instructions) */
+.card__msg{
+  margin:8px 0 12px;
+  font-weight:700;
+}
+
+/* Lien d’action (retour à la connexion, renvoi de mail, etc.) */
+.link{
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:800;
+}
+.link:hover{
+  text-decoration:underline;
+}
+
+@media (max-width: 900px) {
+  .brand img {
+    height: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand img {
+    height: 120px;
+  }
+}
+
+@media (max-width: 900px) {
+  .brand img {
+    height: 96px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand img {
+    height: 72px;
+  }
+}

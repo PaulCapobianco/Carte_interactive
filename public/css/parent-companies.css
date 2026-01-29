@@ -1,0 +1,452 @@
+/* Styles pour l’admin des maisons mères
+   Ce fichier surcharge companies.css quand nécessaire. */
+
+:root{
+  --fg:#111827;
+  --muted:#6b7280;
+  --bd:#e5e7eb;
+  --card:#ffffff;
+  --bg:#f8fafc;
+  --btn:#111827;
+  --btnfg:#fff;
+  --danger:#c53030;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+*{ box-sizing:border-box; }
+
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+
+main.page{
+  flex:1 0 auto;
+  max-width:1200px;
+  margin:0 auto;
+  padding:24px 20px 40px;
+  padding-left:max(20px,var(--safe-l));
+  padding-right:max(20px,var(--safe-r));
+  width:100%;
+}
+
+h1,h2{ margin-top:0; }
+
+/* Alerts */
+.alert{
+  border-radius:10px;
+  padding:12px 14px;
+  margin:12px 0;
+}
+.alert-error,
+.alert.error{ background:#ffe4e6; border:1px solid #feb2b2; }
+.alert-ok,
+.alert.ok{ background:#ecfdf3; border:1px solid #bbf7d0; }
+
+.panel{
+  border:1px solid #f6ad55;
+  background:#fffaf0;
+  border-radius:12px;
+  padding:18px;
+  margin:20px 0;
+}
+.panel form{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:flex-end;
+}
+
+.hint{ color:var(--muted); font-size:0.9rem; margin-top:10px; }
+.muted{ color:var(--muted); }
+
+.card{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:24px;
+}
+
+/* Form grid */
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+
+.form-grid label{
+  display:block;
+  font-weight:600;
+  margin-bottom:4px;
+}
+.form-grid input,
+.form-grid textarea,
+.form-grid select{
+  width:100%;
+  border:1px solid var(--bd);
+  border-radius:8px;
+  padding:10px;
+  font-size:0.95rem;
+}
+.form-grid .notes-field{ grid-column:1 / -1; }
+
+.form-actions{
+  margin-top:16px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.admin-message-card{
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:16px;
+  width:min(96vw,1240px);
+  margin:0 auto 24px;
+}
+.admin-message-card .hint{
+  margin-bottom:10px;
+  color:#6b7280;
+}
+.admin-message-card .stacked-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.admin-message-card label{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-weight:600;
+}
+.admin-message-card select,
+.admin-message-card textarea{
+  border-radius:10px;
+  border:1px solid var(--bd);
+  padding:10px;
+  font:inherit;
+  width:100%;
+}
+
+/* ============================
+   LIST HEADER (titre + select)
+   ============================ */
+.page-admin-parent-companies .list-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+
+.page-admin-parent-companies .list-title,
+.page-admin-parent-companies .list-header h2{
+  text-align:center;
+  flex:1 1 100%;
+  margin:0 0 6px 0;
+}
+
+/* Form "Par page" aligné à droite sur desktop */
+.page-admin-parent-companies .list-header .form-inline{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
+}
+
+/* Label compact, pas en colonne */
+.page-admin-parent-companies .list-header .form-inline label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-weight:600;
+  font-size:0.95rem;
+  white-space:nowrap;
+}
+
+/* ✅ Select à la largeur du texte */
+.page-admin-parent-companies .list-header select.select,
+.page-admin-parent-companies .list-header select{
+  width:auto !important;
+  min-width:0 !important;
+  max-width:none !important;
+  inline-size:max-content;          /* shrink to content */
+  padding:8px 28px 8px 10px;        /* place pour la flèche */
+  border:1px solid var(--bd);
+  border-radius:8px;
+  background:#fff;
+  font:inherit;
+  cursor:pointer;
+}
+
+/* ============================
+   TABLE
+   ============================ */
+.table-wrap{
+  overflow-x:auto;
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:12px;
+}
+
+/* Base table */
+.page-admin-parent-companies table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:420px;
+  text-align:center;
+}
+.page-admin-parent-companies th,
+.page-admin-parent-companies td{
+  padding:10px;
+  border-bottom:1px solid var(--bd);
+  text-align:center;
+  vertical-align:middle;
+  line-height:1.35;
+}
+.page-admin-parent-companies th{
+  background:#f8fafc;
+  font-size:0.9rem;
+  text-transform:uppercase;
+  color:#4b5563;
+}
+
+.page-admin-parent-companies td.actions{
+  white-space:nowrap;
+}
+
+/* Autoriser le wrap pour éviter chevauchement */
+.page-admin-parent-companies td{
+  word-break:break-word;
+  overflow-wrap:anywhere;
+}
+
+/* ============================
+   ❌ STOP SCROLL VERTICAL LISTE
+   ============================ */
+.page-admin-parent-companies .card-companies-list .table-responsive{
+  max-height:none !important;
+  overflow:visible !important;
+}
+.page-admin-parent-companies .table-responsive table{
+  width:100%;
+}
+
+/* Largeur propre des cartes */
+.card,
+.card-warning,
+.card-form{
+  width:100%;
+  max-width:1240px;
+  margin:0 auto 24px;
+}
+.card-warning{ background:#fff4ed; }
+
+.card-companies-list{
+  width:100%;
+  max-width:1240px;
+  margin:0 auto;
+}
+
+/* ============================
+   RESPONSIVE CARDS (mobile)
+   IMPORTANT : override companies.css
+   ============================ */
+@media (max-width:900px){
+
+  /* on force le mode block */
+  .page-admin-parent-companies .card-companies-list table,
+  .page-admin-parent-companies .card-companies-list thead,
+  .page-admin-parent-companies .card-companies-list tbody,
+  .page-admin-parent-companies .card-companies-list th,
+  .page-admin-parent-companies .card-companies-list td,
+  .page-admin-parent-companies .card-companies-list tr{
+    display:block;
+    width:100%;
+  }
+
+  .page-admin-parent-companies .card-companies-list thead{
+    position:absolute;
+    left:-9999px;
+    top:-9999px;
+  }
+
+  .page-admin-parent-companies .card-companies-list tr{
+    border:1px solid var(--bd);
+    border-radius:12px;
+    margin-bottom:12px;
+    padding:12px;
+    background:#fff;
+    display:grid;
+    gap:10px;
+    grid-template-columns:repeat(1, minmax(0,1fr));
+  }
+
+  /* ✅ Override du padding gauche 9.5em de companies.css */
+  .page-admin-parent-companies .table-responsive td{
+    border:none;
+    position:relative;
+    padding:10px !important;
+    min-height:auto;
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+
+    white-space:normal !important;
+    overflow:visible !important;
+    text-overflow:unset !important;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+  }
+
+  /* ✅ Override du ::before ABSOLU de companies.css */
+  .page-admin-parent-companies .table-responsive td::before{
+    content:attr(data-label);
+    position:static !important;  /* annule absolute */
+    display:block;
+    width:auto !important;
+    margin:0 0 2px 0;
+    font-weight:600;
+    font-size:0.8rem;
+    text-transform:uppercase;
+    color:#6b7280;
+  }
+
+  .page-admin-parent-companies .card-companies-list td.actions{
+    padding:10px !important;
+  }
+
+  .page-admin-parent-companies .card-companies-list .actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:flex-start;
+  }
+
+  .page-admin-parent-companies .card-companies-list .actions .btn{
+    flex:1 1 calc(50% - 8px);
+    min-width:120px;
+    text-align:center;
+    padding:8px 10px;
+  }
+
+  .page-admin-parent-companies .card-companies-list table{
+    table-layout:auto;
+    min-width:0;
+  }
+
+  /* sur mobile, le select peut prendre toute la largeur si besoin */
+  .page-admin-parent-companies .list-header select.select,
+  .page-admin-parent-companies .list-header select{
+    inline-size:auto;
+    width:auto;
+    max-width:100%;
+  }
+}
+
+@media (max-width:600px){
+  .panel form{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .btn{
+    width:100%;
+    justify-content:center;
+  }
+  .btn.small{
+    width:auto;
+  }
+
+  /* header: on garde le select compact mais centré */
+  .page-admin-parent-companies .list-header{
+    align-items:center;
+  }
+  .page-admin-parent-companies .list-header .form-inline{
+    width:100%;
+    justify-content:center;
+  }
+}
+
+@media (max-width:480px){
+  .page-admin-parent-companies .card-companies-list .actions{
+    gap:6px;
+  }
+  .page-admin-parent-companies .card-companies-list .actions .btn{
+    flex:1 1 calc(50% - 6px);
+    min-width:120px;
+    font-size:13px;
+    padding:6px 10px;
+    white-space:normal;
+  }
+}
+
+@media (max-width:375px){
+  .page-admin-parent-companies .card-companies-list .actions{
+    flex-direction:column;
+    gap:6px;
+  }
+  .page-admin-parent-companies .card-companies-list .actions .btn{
+    width:100%;
+  }
+}
+
+/* ============================
+   Desktop only
+   ============================ */
+@media (min-width:901px){
+
+  .page-admin-parent-companies .card-companies-list table{
+    width:100%;
+    table-layout:fixed;
+  }
+
+  .page-admin-parent-companies .card-companies-list th,
+  .page-admin-parent-companies .card-companies-list td{
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  /* colonnes texte : wrap autorisé */
+  .page-admin-parent-companies .card-companies-list td.col-nom{
+    white-space:normal;
+    overflow:visible;
+    text-overflow:unset;
+  }
+
+  /* ✅ Actions sur UNE ligne horizontale */
+  .page-admin-parent-companies td[data-label="Actions"]{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:nowrap;     /* pas de retour à la ligne */
+    white-space:normal;   /* on annule nowrap ici */
+    overflow:visible;
+    text-overflow:unset;
+  }
+
+  /* le form inline ne doit pas casser la ligne */
+  .page-admin-parent-companies td[data-label="Actions"] form.inline{
+    display:inline-flex;
+    margin:0;
+  }
+
+  /* boutons compacts */
+  .page-admin-parent-companies td[data-label="Actions"] .btn{
+    width:auto;
+    min-width:110px;
+    justify-content:center;
+  }
+}
+

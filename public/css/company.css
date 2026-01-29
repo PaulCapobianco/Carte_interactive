@@ -1,0 +1,212 @@
+/* site_carte_interactive_refacto/public/css/company.css
+ *
+ * Styles de la fiche entreprise (page de détail).
+ * Gère le layout principal, la carte et les actions associées.
+ */
+
+/* Palette locale pour la page entreprise :
+ * - cohérente avec l'admin, mais isolée si nécessaire
+ * - permet d'ajuster facilement les couleurs plus tard. */
+:root {
+  --bg:   #f9fafb;
+  --fg:   #111827;
+  --muted:#6b7280;
+  --card: #ffffff;
+  --bd:   #e5e7eb;
+  --btn:  #111827;
+  --btnfg:#ffffff;
+  --link: #2563eb;
+}
+
+/* Consistance du box model pour éviter les surprises
+ * avec les paddings / largeurs sur tous les éléments. */
+* {
+  box-sizing: border-box;
+}
+
+/* Layout global de la page entreprise
+ * - flex column pour pousser le footer en bas
+ * - fond légèrement grisé pour détacher la carte de contenu. */
+body.company-page {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Conteneur principal centré
+ * - max-width géré via min(95vw, 1200px)
+ * - padding horizontal léger pour respirer sur mobile. */
+.company-main {
+  width:100%;
+  max-width:1200px;
+  margin:24px auto;
+  padding:0 16px;
+  flex:1 0 auto;
+}
+
+/* Carte d’information principale de la société
+ * - fond blanc, bordure légère et shadow douce
+ * - sert de "bloc principal" de la fiche. */
+.company-card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .04);
+}
+
+.company-title {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin: 0 0 4px 0;
+}
+
+.company-typology {
+  margin-bottom: 6px;
+}
+
+/* Texte secondaire (typologie, infos complémentaires, etc.) */
+.muted {
+  color: var(--muted);
+}
+
+/* Lignes d’information (adresse, téléphone, etc.)
+ * Chaque ligne reste simple pour faciliter la lecture. */
+.company-row {
+  margin: 10px 0;
+  font-size: 1rem;
+}
+
+/* Liens dans la fiche
+ * - couleur spécifique à la page
+ * - soulignement uniquement au survol. */
+.company-card a {
+  color: var(--link);
+  text-decoration: none;
+}
+.company-card a:hover {
+  text-decoration: underline;
+}
+
+/* Boutons d’action (retour, voir sur la carte, etc.)
+ * Style générique réutilisable : .btn + modificateur .secondary. */
+.btn {
+  display: inline-block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--btn);
+  color: var(--btnfg);
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+}
+
+.btn.secondary {
+  background: #ffffff;
+  color: var(--fg);
+  border: 1px solid var(--bd);
+}
+
+/* Groupe des actions associées à la fiche
+ * (ex : boutons "Retour", "Voir sur la carte", etc.). */
+.company-actions {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin:14px 0;
+}
+@media (min-width:640px){
+  .company-actions{
+    flex-direction:row;
+    flex-wrap:wrap;
+  }
+}
+
+/* Liste des contacts rattachés à l’entreprise
+ * indentation simple pour une meilleure hiérarchie visuelle. */
+.company-contacts {
+  margin: 6px 0 0 0;
+  padding-left: 18px;
+}
+
+/* Bloc carte Leaflet rattaché à l’entreprise
+ * - hauteur fixe adaptée à la lecture
+ * - bordure et coins arrondis pour rester cohérent avec la card. */
+#company-map {
+  height:clamp(280px,50vh,460px);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  margin-top:14px;
+}
+
+/* Message d’erreur d’affichage de la carte :
+ * couleur rouge mais taille de police modérée. */
+.company-map-error {
+  padding: 16px;
+  color: #b91c1c;
+  font-size: 0.95rem;
+}
+
+/* Gestion des URL longues (sites webs)
+ * - autorise le retour à la ligne
+ * - évite les débordements horizontaux sur mobile. */
+.company-url {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  text-decoration: underline;
+}
+
+/* Message spécifique lorsque la géolocalisation est absente / impossible. */
+.company-no-geo {
+  margin-top: 12px;
+}
+
+/* Réglages Leaflet pour éviter les bordures parasites sur les tuiles
+ * et les effets d’image gênants (shadow, radius, blending, etc.). */
+.leaflet-container img.leaflet-tile,
+.leaflet-tile {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  image-rendering: auto !important;
+}
+.leaflet-container img {
+  max-width: none !important;
+}
+
+/* Ajustements desktop : carte plus haute et texte légèrement agrandi
+ * pour exploiter davantage l’espace sur grands écrans. */
+@media (min-width:768px){
+  .company-card{
+    padding:24px;
+  }
+  .company-actions{
+    justify-content:flex-start;
+  }
+}
+@media (min-width:1024px){
+  #company-map{
+    height:520px;
+  }
+  .company-title{
+    font-size:1.75rem;
+  }
+  .company-row{
+    font-size:1.0625rem;
+  }
+  .company-card{
+    padding:28px;
+  }
+}
+
+.company-parent{margin:4px 0 8px 0;color:#0f172a;font-weight:700;}

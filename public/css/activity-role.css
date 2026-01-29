@@ -1,0 +1,537 @@
+/* site_carte_interactive_refacto/public/css/activity-role.css */
+
+/* Variables de thème globales spécifiques à la page des logs
+   - palette inspirée du reste de l'admin pour garder une cohérence visuelle
+   - safe-area pour gérer les encoches sur mobile (iOS notamment) */
+:root{
+  --fg:#111827;
+  --muted:#6b7280;
+  --bd:#e5e7eb;
+  --card:#ffffff;
+  --bg:#ffffff;
+  --btn:#111827;
+  --btnfg:#fff;
+  --link:#1d4ed8;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+/* Reset léger : on harmonise le box-sizing pour éviter les surprises
+   sur les largeurs/paddings (surtout dans les tableaux responsives). */
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  width:100%;
+  height:100%;
+  overflow-x:hidden;
+}
+
+/* Scroll vertical constant pour limiter les sauts de mise en page */
+html{
+  overflow-y:scroll;
+}
+
+/* Layout global de la page d’historique des logs
+   - flex column pour pousser le footer en bas
+   - min-height:100vh pour occuper toute la hauteur de l'écran */
+body.page-admin-logs{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--fg);
+  background:var(--bg);
+}
+
+/* Conteneur principal aligné sur les autres pages admin
+   max-width pour un confort de lecture sur desktop. */
+body.page-admin-logs main#main{
+  flex:1 0 auto;
+  max-width:1200px;
+  margin:0 auto;
+  padding:24px 18px 32px;
+  padding-left:max(18px,var(--safe-l));
+  padding-right:max(18px,var(--safe-r));
+  width:100%;
+}
+
+/* NOUVEAU : espace entre le hero et la première card uniquement sur la page des logs */
+body.page-admin-logs .hero{
+  margin-bottom:32px; /* augmente à 40px/48px si tu veux encore plus d’air */
+}
+
+body.page-admin-logs h1{
+  margin:0 0 12px;
+  font-size:1.5rem;
+  text-align:center;
+}
+
+/* Footer global
+   On s'assure qu'il reste collé en bas via le flex du body. */
+.ci-footer{
+  margin-top:auto;
+}
+.ci-footer__bottom{
+  width:100%;
+}
+
+/* Liens
+   Style minimal, soulignement uniquement au survol. */
+a{
+  color:var(--link);
+  text-decoration:none;
+}
+a:hover{
+  text-decoration:underline;
+}
+
+/* Barre de filtres / actions au-dessus du tableau
+   - flex-wrap pour passer en plusieurs lignes sur petits écrans
+   - align-items:flex-end pour aligner proprement les champs et boutons. */
+.bar{
+  background:#f9fafb;
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:10px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:stretch;
+  margin:0 auto 14px;
+  max-width:900px;
+}
+
+.bar label{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:14px;
+}
+
+.bar-inline{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  width:100%;
+}
+.bar-inline label{
+  flex:1 1 50%;
+  min-width:0;
+}
+.bar-inline select{
+  width:100%;
+}
+
+/* Sélecteurs de la barre : largeur fixe confortable
+   pour garder une ergonomie correcte sur desktop. */
+.bar select{
+  width:100%;
+}
+
+@media (min-width:720px){
+  .bar{
+    flex-direction:row;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .bar select{
+    width:auto;
+    min-width:160px;
+  }
+
+  .bar-inline label{
+    flex:1 1 220px;
+  }
+}
+
+@media (min-width:900px){
+  .bar-inline{
+    display:contents;
+  }
+  .bar-inline label{
+    flex:0 0 auto;
+  }
+  .bar-inline select{
+    width:auto;
+    min-width:160px;
+  }
+}
+
+/* Boutons (style homogène avec le reste de l’admin)
+   :where() permet de cibler <a> et <button> sans dupliquer les règles. */
+:where(a.btn, button.btn){
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid transparent;
+  background:var(--btn);
+  color:var(--btnfg);
+  cursor:pointer;
+  text-decoration:none;
+  font:inherit;
+  line-height:1.2;
+}
+a.btn:link,
+a.btn:visited,
+a.btn:hover,
+a.btn:active{
+  color:var(--btnfg) !important;
+  text-decoration:none !important;
+}
+button.btn{
+  color:var(--btnfg) !important;
+}
+:where(a.btn, button.btn):hover{
+  filter:brightness(.95);
+  text-decoration:none;
+}
+.btn.secondary{
+  background:#1f2937;
+}
+.btn svg,
+.btn .icon{
+  width:16px;
+  height:16px;
+  display:block;
+}
+.btn .icon path{
+  fill:currentColor;
+}
+
+/* Champs de formulaire génériques
+   Réutilisables pour les filtres (date, type d'action, etc.). */
+.input,
+.select,
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="url"],
+select{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid var(--bd);
+  border-radius:10px;
+  background:#fff;
+  font:inherit;
+}
+.input:focus,
+.select:focus,
+textarea:focus,
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+select:focus{
+  outline:none;
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* Texte atténué (dates, infos secondaires) */
+.muted{
+  color:var(--muted);
+}
+
+/* Bloc principal : titre + tableau + badge de pagination
+   Représente la "carte" centrale contenant les logs. */
+.logs-card{
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:16px 18px;
+  margin-top:12px;
+}
+
+.logs-card-header{
+  display:flex;
+  justify-content:center;
+  margin-bottom:10px;
+}
+
+.logs-card-header h2{
+  margin:0;
+  font-size:20px;
+  text-align:center;
+}
+
+.logs-card-footer{
+  margin-top:8px;
+}
+
+/* Badge de pagination (page X / Y)
+   Petite pastille sombre pour rendre la page courante bien visible. */
+.badge-page{
+  display:inline-block;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--fg);
+  font-size:14px;
+  font-weight:600;
+  border:none;
+  white-space:nowrap;
+}
+
+/* Conteneur du tableau (sans bordure supplémentaire)
+   Permet de garder un fond neutre autour du tableau, au cas où on
+   voudrait ajouter des scrollbars horizontales plus tard. */
+.table-wrap{
+  width:100%;
+  background:transparent;
+  border:none;
+  border-radius:0;
+  overflow-x:auto;
+  margin-top:4px;
+}
+
+/* Tableau principal
+   - table-layout:auto pour laisser le navigateur gérer les largeurs
+   - word-break pour éviter les débordements de texte. */
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--card);
+  table-layout:auto;
+  white-space:nowrap;
+}
+thead th{
+  background:#f3f4f6;
+}
+th,
+td{
+  border:1px solid var(--bd);
+  padding:10px;
+  text-align:left;
+  vertical-align:top;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.user-cell{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.user-cell__name{
+  font-weight:600;
+}
+
+/* Pagination
+   Rendu simple avec un état "current" différencié. */
+.pagination a,
+.pagination span{
+  display:inline-block;
+  padding:6px 10px;
+  border:1px solid var(--bd);
+  margin-right:6px;
+  border-radius:8px;
+  text-decoration:none;
+}
+.pagination .current{
+  background:var(--btn);
+  color:#fff;
+  border-color:var(--btn);
+}
+
+@media (max-width:520px){
+  .pagination{
+    display:flex;
+  flex-wrap:nowrap;
+    gap:4px;
+    width:100%;
+  }
+
+  .pagination a,
+  .pagination span{
+    flex:1 1 0%;
+    min-width:0;
+    padding:5px 6px;
+    text-align:center;
+    white-space:nowrap;
+  }
+}
+
+/* Tableau responsive : mode cartes par défaut (mobile-first) */
+.table-responsive table,
+.table-responsive thead,
+.table-responsive tbody,
+.table-responsive th,
+.table-responsive td,
+.table-responsive tr{
+  display:block;
+  width:100%;
+}
+
+.table-responsive thead{
+  position:absolute;
+  top:-9999px;
+  left:-9999px;
+  height:0;
+  width:0;
+  overflow:hidden;
+}
+
+.table-responsive tr{
+  border:1px solid var(--bd);
+  border-radius:12px;
+  margin-bottom:12px;
+  padding:8px;
+  background:#fff;
+}
+
+.table-responsive td{
+  border:none;
+  border-bottom:1px solid #f1f5f9;
+  position:relative;
+  padding:10px 10px 10px 10.5em;
+  min-height:2.2em;
+}
+
+.table-responsive td:last-child{
+  border-bottom:none;
+}
+
+.table-responsive td::before{
+  content:attr(data-label);
+  position:absolute;
+  left:10px;
+  top:10px;
+  width:9.5em;
+  white-space:nowrap;
+  font-weight:600;
+  color:var(--muted);
+}
+
+@media (min-width:981px){
+  .table-responsive table{
+    display:table;
+    width:100%;
+  }
+
+  .table-responsive thead{
+    display:table-header-group;
+    position:static;
+    top:auto;
+    left:auto;
+    height:auto;
+    width:auto;
+    overflow:visible;
+  }
+
+  .table-responsive tbody{
+    display:table-row-group;
+  }
+
+  .table-responsive tr{
+    display:table-row;
+    border:0;
+    border-radius:0;
+    margin-bottom:0;
+    padding:0;
+    background:transparent;
+  }
+
+  .table-responsive td,
+  .table-responsive th{
+    display:table-cell;
+    border:1px solid var(--bd);
+    padding:10px;
+    position:static;
+    min-height:auto;
+    text-align:left;
+  }
+
+  .table-responsive td:last-child{
+    border-bottom:1px solid var(--bd);
+  }
+
+  .table-responsive td::before{
+    content:none;
+  }
+  body.page-admin-logs th,
+  body.page-admin-logs td{
+    word-break:normal;
+    overflow-wrap:anywhere;
+  }
+  body.page-admin-logs th:nth-child(1),
+  body.page-admin-logs td:nth-child(1){
+    width:160px;
+  }
+  body.page-admin-logs th:nth-child(2),
+  body.page-admin-logs td:nth-child(2){
+    width:160px;
+  }
+  body.page-admin-logs th:nth-child(3),
+  body.page-admin-logs td:nth-child(3),
+  body.page-admin-logs th:nth-child(4),
+  body.page-admin-logs td:nth-child(4){
+    width:auto;
+  }
+  body.page-admin-logs th:nth-child(5),
+  body.page-admin-logs td:nth-child(5){
+    width:130px;
+  }
+  body.page-admin-logs th:nth-child(6),
+  body.page-admin-logs td:nth-child(6){
+    width:130px;
+  }
+  body.page-admin-logs th:nth-child(7),
+  body.page-admin-logs td:nth-child(7){
+    width:120px;
+  }
+}
+
+/* Ajustements fins pour les très petits écrans
+   On réduit légèrement la largeur réservée aux labels de colonnes. */
+@media (max-width:420px){
+  .table-responsive td{
+    padding-left:9.5em;
+  }
+  .table-responsive td::before{
+    width:8.5em;
+  }
+}
+
+/* Footer légèrement compacté sur mobile
+   pour gagner un peu de place en hauteur. */
+@media (max-width:640px){
+  .ci-footer__bottom{
+    font-size:12px;
+    padding:10px 12px;
+  }
+}
+
+.bar-actions{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:stretch;
+  margin-left:0;
+  width:100%;
+}
+.bar-actions .btn{
+  width:100%;
+  justify-content:center;
+}
+@media (min-width:640px){
+  .bar-actions{
+    flex-direction:row;
+    align-items:center;
+    margin-left:auto;
+    width:auto;
+  }
+  .bar-actions .btn{
+    width:auto;
+    white-space:nowrap;
+  }
+}

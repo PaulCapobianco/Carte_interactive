@@ -1,0 +1,116 @@
+/* site_carte_interactive_Mroad_client/public/css/app.css */
+
+/* Palette globale */
+:root{
+  --fg:#111827;
+  --muted:#6b7280;
+  --bd:#e5e7eb;
+  --btn:#111827;
+  --btnfg:#fff;
+  --card:#ffffff;
+  --bg:#f6f8fb;
+  --link:#2563eb;
+}
+
+*{ box-sizing:border-box; }
+
+html,
+body{
+  width:100%;
+  min-height:100%;
+  margin:0;
+  font-family:"Caviar Dreams", system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--fg);
+  background:
+    radial-gradient(1200px 600px at 110% -10%, rgba(238,40,59,.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(37,99,235,.10), transparent 55%),
+    var(--bg);
+}
+
+/* ---------- HERO (commun) ---------- */
+.hero{
+  position:relative;
+  width:100%;
+  min-height:140px;
+  background-image:
+    linear-gradient(180deg, rgba(2,6,23,.55), rgba(2,6,23,.35)),
+    url('../img/fond2.webp');
+  background-size:cover;
+  background-position:center;
+  border-bottom:4px solid var(--btn);
+}
+
+.hero__inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:18px 16px;
+  min-height:inherit;
+  display:flex;
+  align-items:flex-end;
+}
+
+.hero__title{
+  margin:0;
+  color:#fff;
+  font-size:26px;
+  letter-spacing:.2px;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+
+/* ---------- LAYOUT (commun) ---------- */
+.main{
+  min-height:calc(100vh - 100px);
+  display:flex;
+  justify-content:center;
+  padding:24px 12px 32px; /* mobile-first */
+}
+
+.card{
+  width:min(96vw,1180px);
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:20px;
+  box-shadow:0 26px 60px rgba(2,6,23,.12);
+  padding:20px 18px 22px; /* mobile-first */
+}
+
+.page-card{
+  width:100%;
+  max-width:100%;
+}
+
+/* ---------- UI communs ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:10px;
+  background:var(--btn);
+  color:var(--btnfg);
+  text-decoration:none;
+  border:1px solid transparent;
+  cursor:pointer;
+  line-height:1.2;
+  white-space:nowrap;
+  font-family:inherit;
+  font-size:14px;
+}
+
+.btn:hover{ filter:brightness(.96); }
+.btn.secondary{ background:#1f2937; }
+
+.input,
+.select{
+  padding:8px 10px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  background:#fff;
+  width:100%;
+}
+
+/* ---------- Desktop enhancements ---------- */
+@media (min-width:600px){
+  .main{ padding:32px 16px 40px; }
+  .card{ padding:28px 30px 32px; }
+}

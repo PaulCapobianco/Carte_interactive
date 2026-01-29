@@ -1,0 +1,307 @@
+/* site_carte_interactive_refacto/public/css/typologies.css */
+
+/* Palette de base et variables globales pour la page "Typologies"
+ * - Couleurs alignées sur les autres pages admin
+ * - safe-area pour gérer les encoches/bords sur mobile (iOS, etc.). */
+:root{
+  --fg:#111827;
+  --muted:#6b7280;
+  --bd:#e5e7eb;
+  --card:#ffffff;
+  --bg:#ffffff;
+  --btn:#111827;
+  --btnfg:#fff;
+  --danger:#dc2626;
+  --link:#1d4ed8;
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+/* Box-model homogène pour tous les éléments
+ * (évite les surprises de largeur avec padding + bordures). */
+*{
+  box-sizing:border-box;
+}
+
+/* Sticky footer + pas de scroll horizontal
+ * Le body en flex-column + min-height:100vh permet de pousser le footer en bas. */
+html,
+body{
+  width:100%;
+  height:100%;
+  overflow-x:hidden;
+}
+
+/* Réserve la place de la scrollbar verticale
+ * pour éviter les sauts horizontaux de contenu. */
+html{
+  overflow-y:scroll;
+}
+
+/* Style global de la page d’admin des typologies */
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--fg);
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+/* Conteneur principal aligné sur Home/Directory
+ * - largeur max fixée
+ * - padding latéral adapté aux safe areas. */
+main.page{
+  flex:1 0 auto;
+  max-width:1200px;
+  margin:0 auto;
+  padding:24px 18px 32px;
+  padding-left:max(18px,var(--safe-l));
+  padding-right:max(18px,var(--safe-r));
+  width:100%;
+}
+
+/* Titres centrés uniquement sur la page typologies
+ * De cette façon, on ne modifie pas le comportement des autres pages admin. */
+body.page-admin-typologies h1,
+body.page-admin-typologies h2{
+  text-align:center;
+}
+
+/* Liens standards (utilisés pour navigation/retour) */
+a{
+  text-decoration:none;
+  color:var(--link);
+}
+a:hover{
+  text-decoration:underline;
+}
+
+/* Messages de feedback (succès / erreur)
+ * réutilisés par les opérations CRUD sur les typologies. */
+.alert{
+  padding:10px 12px;
+  margin:10px 0;
+  border-radius:10px;
+}
+.alert.error{
+  background:#ffe6e6;
+  border:1px solid #ffb3b3;
+}
+.alert.ok{
+  background:#e8fff0;
+  border:1px solid #b2f2c0;
+}
+
+/* Carte générique
+ * Point d’appui pour les panneaux principaux (ajout, liste). */
+.card{
+  background:#fff;
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:16px;
+}
+
+/* Carte "Ajouter une typologie"
+ * Recentre le formulaire de création et limite sa largeur. */
+.card-add-typology{
+  max-width:520px;
+  width:100%;
+  margin:16px auto 0 auto;
+}
+
+/* Panneau de confirmation
+ * Affiche les actions destructives ou résumés avant suppression. */
+.panel{
+  border:1px solid #f1c40f;
+  background:#fff8e6;
+  padding:16px;
+  border-radius:12px;
+  margin:16px auto;
+  max-width:900px;
+}
+
+.panel h3{
+  margin-top:0;
+}
+
+/* Ligne flex générique pour ranger informations et boutons
+ * (utilisée dans le panneau et/ou autres sections de la page). */
+.row{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+/* Tableau générique de la page
+ * Utilisé pour afficher la liste des typologies ou informations détaillées. */
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin-top:16px;
+  background:#fff;
+}
+th,
+td{
+  border:1px solid #e5e7eb;
+  padding:8px;
+}
+th{
+  background:#f7f7f7;
+  text-align:left;
+}
+
+/* Formulaire inline (suppression / édition rapide)
+ * Permet de garder les boutons dans la même ligne que la ligne du tableau. */
+form.inline{
+  display:inline;
+  margin:0;
+}
+
+/* Formulaire ajout : label pleine largeur + input + bouton sur la même ligne
+ * - layout en 2 colonnes sur desktop
+ * - devient une seule colonne sur mobile. */
+.grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) auto;
+  column-gap:8px;
+  row-gap:6px;
+  max-width:520px;
+  align-items:flex-end;
+}
+
+.grid > label{
+  grid-column:1 / -1;
+  font-weight:600;
+}
+
+.grid > input[type="text"]{
+  grid-column:1 / 2;
+}
+
+.grid > button.btn{
+  grid-column:2 / 3;
+}
+
+/* Adaptation mobile du formulaire d’ajout
+ * Le bouton passe sous le champ pour éviter l’écrasement horizontal. */
+@media (max-width:600px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+  .grid > button.btn{
+    grid-column:1 / -1;
+    justify-self:flex-start;
+  }
+}
+
+/* Champs texte / select génériques */
+input[type="text"],
+select{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font:inherit;
+  background:#fff;
+}
+input[type="text"]:focus,
+select:focus{
+  outline:none;
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* Boutons (liens ou <button>)
+ * On harmonise le style pour toutes les actions (ajouter, modifier, supprimer). */
+:where(a.btn, button.btn){
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid transparent;
+  background:var(--btn);
+  color:var(--btnfg);
+  text-decoration:none;
+  cursor:pointer;
+  font:inherit;
+  line-height:1.2;
+}
+a.btn:link,
+a.btn:visited,
+a.btn:hover,
+a.btn:active{
+  color:var(--btnfg) !important;
+  text-decoration:none !important;
+}
+:where(a.btn, button.btn):hover{
+  filter:brightness(.95);
+  text-decoration:none;
+}
+.btn.secondary{
+  background:#1f2937;
+}
+.btn.btn-danger{
+  background:var(--danger);
+  color:#fff !important;
+}
+.btn .icon{
+  width:16px;
+  height:16px;
+  display:block;
+}
+.btn .icon path{
+  fill:currentColor;
+}
+
+/* Wrapper de la liste des typologies
+ * - applique bordure + fond + arrondi autour du tableau interne. */
+.typologies-table-wrap{
+  max-width:520px;
+  width:100%;
+  margin:16px auto 0 auto;
+  border-radius:12px;
+  border:1px solid var(--bd);
+  background:#fff;
+  overflow:hidden;
+}
+
+/* Tableau des typologies
+ * Variante plus compacte du tableau générique, recentrée et harmonisée. */
+.typologies-table{
+  border-collapse:collapse;
+  width:100%;
+  margin:0;
+  background:transparent;
+}
+
+.typologies-table th,
+.typologies-table td{
+  border:0.5px solid #e5e7eb;
+  padding:8px;
+  text-align:center;
+}
+
+.typologies-table thead th{
+  background:#f7f7f7;
+}
+
+/* Colonne Actions
+ * Largeur fixe pour aligner visuellement les boutons sur chaque ligne. */
+.typologies-table th.actions-header,
+.typologies-table td.actions{
+  white-space:nowrap;
+  width:160px;
+  text-align:center;
+}
+
+/* Texte d'aide / indication sous les tableaux ou formulaires */
+.hint{
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
