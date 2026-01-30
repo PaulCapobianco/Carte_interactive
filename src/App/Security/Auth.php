@@ -209,7 +209,7 @@ final class Auth
                 ':ip'         => $ip,
                 ':ua'         => $ua,
             ]);
-        } catch (\Throwable $e) { }
+        } catch (\Throwable $e) {}
     }
 
     /* ===========================================================
